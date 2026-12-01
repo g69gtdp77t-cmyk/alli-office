@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="알리 비서실" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <title>알리의 비서실</title>
+  <style>
+    :root {
+      --bg: #F6F4F0;
+      --card: #FFFFFF;
+      --text: #1E1D24;
+      --muted: #6E6B7B;
+      --lilac: #8B6FF0;
+      --lilac-soft: #F1EDFD;
+      --green: #16A34A;
+      --green-soft: #DCFCE7;
+      --amber: #D97706;
+      --amber-soft: #FEF3C7;
+      --red: #DC2626;
+      --red-soft: #FEE2E2;
+      --border: #EAE6DF;
+      --radius: 20px;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      padding: env(safe-area-inset-top) 16px env(safe-area-inset-bottom);
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .wrap {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 16px 0 36px;
+    }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 5px solid var(--lilac);
+      display: inline-block;
+      background: #FFF;
+    }
+    .updated {
+      font-size: 12px;
+      color: var(--muted);
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 16px rgba(30, 29, 36, 0.04);
+    }
+    .hero {
+      padding: 14px;
+    }
+    .speech {
+      background: var(--lilac-soft);
+      color: #362670;
+      padding: 12px 14px;
+      border-radius: 14px;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 12px;
+      position: relative;
+    }
+    .hero-img {
+      width: 100%;
+      border-radius: 16px;
+      display: block;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+    }
+    .grid-4 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .stat {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px;
+    }
+    .stat-label {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .stat-val {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .stat-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .warn { color: var(--red); font-weight: 700; }
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 18px 2px 10px;
+    }
+    .sec-title {
+      font-size: 16px;
+      font-weight: 800;
+    }
+    .tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 10px;
+    }
+    .tab {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .tab.active {
+      background: var(--lilac);
+      color: #FFF;
+      border-color: var(--lilac);
+    }
+    .task-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 10px;
+    }
+    .task-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .task-title {
+      font-size: 15px;
+      font-weight: 700;
+    }
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .b-active { background: var(--amber-soft); color: var(--amber); }
+    .b-wait { background: var(--lilac-soft); color: var(--lilac); }
+    .b-done { background: var(--green-soft); color: var(--green); }
+    .task-desc {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 0;
+    }
+    .task-next {
+      margin-top: 8px;
+      font-size: 12.5px;
+      background: #FAF9F6;
+      border-radius: 10px;
+      padding: 8px 10px;
+      color: var(--text);
+    }
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .timer-box {
+      text-align: center;
+    }
+    .timer-num {
+      font-size: 28px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      margin: 6px 0 10px;
+      letter-spacing: -0.02em;
+    }
+    .btn-row {
+      display: flex;
+      gap: 6px;
+      justify-content: center;
+    }
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-pri { background: var(--lilac); color: #FFF; }
+    .btn-sub { background: var(--bg); color: var(--text); border: 1px solid var(--border); }
+    .memo-list {
+      list-style: none;
+      padding: 0;
+      margin: 8px 0 0;
+    }
+    .memo-list li {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      padding: 5px 0;
+      border-bottom: 1px solid #F3F0EA;
+    }
+    .memo-list li:last-child { border-bottom: none; }
+    .memo-list li.checked span {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+    .memo-add {
+      display: flex;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .memo-add input {
+      flex: 1;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-size: 13px;
+      outline: none;
+    }
+    .ledger-summary {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .ledger-box {
+      background: #FAF9F6;
+      border-radius: 12px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+    .ledger-box small {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+    .ledger-box strong {
+      font-size: 13.5px;
+      font-weight: 800;
+    }
+    .inc { color: #2563EB; }
+    .exp { color: var(--red); }
+    .ledger-form {
+      display: grid;
+      grid-template-columns: 76px 1fr;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .ledger-form select, .ledger-form input {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 13px;
+      background: #FFF;
+      outline: none;
+    }
+    .ledger-row2 {
+      grid-column: 1 / -1;
+      display: flex;
+      gap: 6px;
+    }
+    .ledger-row2 input { flex: 1; min-width: 0; }
+    .ledger-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      max-height: 220px;
+      overflow-y: auto;
+    }
+    .ledger-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 2px;
+      border-bottom: 1px solid #F3F0EA;
+      font-size: 13px;
+      gap: 8px;
+    }
+    .ledger-list li:last-child { border-bottom: none; }
+    .ledger-meta {
+      display: flex;
+      flex-direction: column;
+    }
+    .ledger-meta small {
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .ledger-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+    }
+    .del-btn {
+      border: none;
+      background: none;
+      color: var(--muted);
+      font-size: 14px;
+      cursor: pointer;
+      padding: 2px 4px;
+    }
+    .footer {
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 18px;
+    }
+    .footer a { color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brand"><span class="dot"></span>알리의 비서실</div>
+      <div class="updated">2026.12.01 (화)</div>
+    </div>
+
+    <div class="card hero">
+      <div class="speech">
+        좋은 아침이에요, 동규 님! 오늘 영등포 미세먼지가 '나쁨'이라 마스크 꼭 챙기시고, 오후 2~3시 여의도 민주당사 앞 집회(2,000명)만 피해 다니세요.
+      </div>
+      <img class="hero-img" src="alli-office.jpg" alt="알리의 비서실" />
+    </div>
+
+    <div class="grid-4">
+      <div class="stat">
+        <div class="stat-label">🌤️ 영등포 날씨</div>
+        <div class="stat-val">8°C → 12°C</div>
+        <div class="stat-sub">미세먼지 <span class="warn">나쁨</span> (94/53)</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">🛵 도로 · 집회</div>
+        <div class="stat-val">통제 0건</div>
+        <div class="stat-sub">14~15시 여의도 주의</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">📋 산재보험 지원</div>
+        <div class="stat-val">D-6 (12/7)</div>
+        <div class="stat-sub">최대 10만 원 지원</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">🎤 김용빈 콘서트</div>
+        <div class="stat-val">D-25 (12/26)</div>
+        <div class="stat-sub">대구 1구역 R석 2매</div>
+      </div>
+    </div>
+
+    <div class="sec-head">
+      <div class="sec-title">💰 간단 가계부 (이번 달)</div>
+    </div>
+    <div class="card">
+      <div class="ledger-summary">
+        <div class="ledger-box">
+          <small>수입</small>
+          <strong class="inc" id="sumIncome">0원</strong>
+        </div>
+        <div class="ledger-box">
+          <small>지출</small>
+          <strong class="exp" id="sumExpense">0원</strong>
+        </div>
+        <div class="ledger-box">
+          <small>남은 금액</small>
+          <strong id="sumNet">0원</strong>
+        </div>
+      </div>
+      <form class="ledger-form" id="ledgerForm">
+        <select id="ledgerType">
+          <option value="income">수입 (+)</option>
+          <option value="expense" selected>지출 (-)</option>
+        </select>
+        <input type="text" id="ledgerTitle" placeholder="내역 (예: 배달 정산, 주유, 점심)" required />
+        <div class="ledger-row2">
+          <input type="number" id="ledgerAmount" placeholder="금액 (원)" inputmode="numeric" required />
+          <button class="btn btn-pri" type="submit">기록</button>
+        </div>
+      </form>
+      <ul class="ledger-list" id="ledgerList"></ul>
+    </div>
+
+    <div class="sec-head">
+      <div class="sec-title">📌 알리가 챙기는 일</div>
+    </div>
+    <div class="tabs" id="filterTabs">
+      <button class="tab active" data-filter="all">전체</button>
+      <button class="tab" data-filter="active">진행 중</button>
+      <button class="tab" data-filter="wait">대기·자동</button>
+      <button class="tab" data-filter="done">완료</button>
+    </div>
+    <div id="taskList"></div>
+
+    <div class="two-col">
+      <div class="card timer-box">
+        <div class="stat-label">⏱️ 집중 타이머</div>
+        <div class="timer-num" id="timerDisplay">25:00</div>
+        <div class="btn-row">
+          <button class="btn btn-pri" id="timerToggle">시작</button>
+          <button class="btn btn-sub" id="timerReset">리셋</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="stat-label">✅ 오늘 내 메모</div>
+        <ul class="memo-list" id="memoList"></ul>
+        <form class="memo-add" id="memoForm">
+          <input type="text" id="memoInput" placeholder="할 일 추가..." />
+          <button class="btn btn-pri" type="submit">+</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="footer">
+      날씨·대기질: <a href="https://developer.apple.com/weatherkit/data-source-attribution/" target="_blank">&#xF8FF; Weather</a> ·
+      <a href="https://www.airkorea.or.kr/" target="_blank">AirKorea · 한국환경공단</a>
+    </div>
+  </div>
+
+  <script>
+    const TASKS = [
+      {
+        status: "active",
+        badge: "진행 중",
+        badgeClass: "b-active",
+        title: "영등포구 배달노동자 산재보험료 지원",
+        desc: "구청 통화 완료: 파주 거주여도 영등포구 주소 명기 지사 재직증명서 제출 시 가능, 예산 잔여 확인.",
+        next: "다음: 재직증명서 · 경기도 중복 수령 여부 · 정산내역서 · 계좌 전달 시 신청서 작성"
+      },
+      {
+        status: "wait",
+        badge: "초대 대기",
+        badgeClass: "b-wait",
+        title: "쿠팡체험단 & 리뷰 현황",
+        desc: "리뷰 123건 · 43,102점 (랭킹 109,974등) 달성. 11/30 기준 체험단 아직 미선정.",
+        next: "다음: 초대 알림(문자·푸시) 오면 알리가 상품 선정"
+      },
+      {
+        status: "wait",
+        badge: "12/7 예약",
+        badgeClass: "b-wait",
+        title: "네이버 블로그 · 애드포스트",
+        desc: "11/30 구피 영상 글(큰 스티커 3개) 공개 완료, 배달 일기 글(핸들토시 링크·스티커) 임시저장 완료.",
+        next: "다음: 임시저장 배달 글 발행하기 · 12/7 10:30 애드포스트 신청 예정"
+      },
+      {
+        status: "wait",
+        badge: "매일 22시",
+        badgeClass: "b-wait",
+        title: "쿠팡 파트너스 수익 자동 감시",
+        desc: "매일 밤 10시 실적 확인 중 (11월 누적 ₩0 유지).",
+        next: "다음: 수익 발생 시 바로 알림"
+      },
+      {
+        status: "done",
+        badge: "확정 완료",
+        badgeClass: "b-done",
+        title: "김용빈 대구 콘서트 (12/26 15:00)",
+        desc: "무대 앞 1구역 R석 2매 입금완료 확정.",
+        next: "참고: 취소된 사구역 표(146,700원) 환불 진행 상태 확인 가능"
+      },
+      {
+        status: "wait",
+        badge: "보류",
+        badgeClass: "b-wait",
+        title: "어항 청소·수조 세팅 출장 사업",
+        desc: "사업자 부업종 930925 반영 완료, 당근 동네업체 초안 준비됨.",
+        next: "다음: 주 출장 지역과 단가 정해지면 등록 재개"
+      }
+    ];
+
+    let currentFilter = "all";
+    const taskList = document.getElementById("taskList");
+    function renderTasks() {
+      const items = TASKS.filter(t => currentFilter === "all" || t.status === currentFilter);
+      taskList.innerHTML = items.map(t => `
+        <div class="task-item">
+          <div class="task-top">
+            <div class="task-title">${t.title}</div>
+            <span class="badge ${t.badgeClass}">${t.badge}</span>
+          </div>
+          <p class="task-desc">${t.desc}</p>
+          <div class="task-next">${t.next}</div>
+        </div>
+      `).join("");
+    }
+    document.getElementById("filterTabs").addEventListener("click", (e) => {
+      if (!e.target.classList.contains("tab")) return;
+      document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
+      e.target.classList.add("active");
+      currentFilter = e.target.dataset.filter;
+      renderTasks();
+    });
+    renderTasks();
+
+    // Timer
+    let sec = 1500, timerId = null;
+    const display = document.getElementById("timerDisplay");
+    const toggleBtn = document.getElementById("timerToggle");
+    function drawTimer() {
+      const m = String(Math.floor(sec / 60)).padStart(2, "0");
+      const s = String(sec % 60).padStart(2, "0");
+      display.textContent = `${m}:${s}`;
+    }
+    toggleBtn.addEventListener("click", () => {
+      if (timerId) {
+        clearInterval(timerId);
+        timerId = null;
+        toggleBtn.textContent = "시작";
+      } else {
+        toggleBtn.textContent = "일시정지";
+        timerId = setInterval(() => {
+          if (sec > 0) { sec--; drawTimer(); }
+          else { clearInterval(timerId); timerId = null; toggleBtn.textContent = "시작"; }
+        }, 1000);
+      }
+    });
+    document.getElementById("timerReset").addEventListener("click", () => {
+      clearInterval(timerId); timerId = null; sec = 1500; drawTimer(); toggleBtn.textContent = "시작";
+    });
+
+    // LocalStorage Memo
+    const DEFAULT_MEMOS = [
+      { text: "배달 글 임시저장 발행", done: false },
+      { text: "지사 재직증명서 요청", done: false },
+      { text: "마스크 챙기기", done: false }
+    ];
+    const memoList = document.getElementById("memoList");
+    let memos = JSON.parse(localStorage.getItem("alli_memos_v1") || "null") || DEFAULT_MEMOS;
+    function saveMemos() {
+      localStorage.setItem("alli_memos_v1", JSON.stringify(memos));
+      renderMemos();
+    }
+    function renderMemos() {
+      memoList.innerHTML = memos.map((m, i) => `
+        <li class="${m.done ? "checked" : ""}">
+          <input type="checkbox" ${m.done ? "checked" : ""} data-idx="${i}" />
+          <span>${m.text}</span>
+        </li>
+      `).join("");
+    }
+    memoList.addEventListener("change", (e) => {
+      if (e.target.type !== "checkbox") return;
+      const i = Number(e.target.dataset.idx);
+      memos[i].done = e.target.checked;
+      saveMemos();
+    });
+    document.getElementById("memoForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const input = document.getElementById("memoInput");
+      const val = input.value.trim();
+      if (!val) return;
+      memos.push({ text: val, done: false });
+      input.value = "";
+      saveMemos();
+    });
+    renderMemos();
+
+    // LocalStorage Ledger
+    let ledger = JSON.parse(localStorage.getItem("alli_ledger_v1") || "[]");
+    const ledgerList = document.getElementById("ledgerList");
+    function fmtWon(n) { return Number(n).toLocaleString("ko-KR") + "원"; }
+    function saveLedger() {
+      localStorage.setItem("alli_ledger_v1", JSON.stringify(ledger));
+      renderLedger();
+    }
+    function renderLedger() {
+      const nowYm = new Date().toISOString().slice(0, 7);
+      let inc = 0, exp = 0;
+      ledger.forEach(item => {
+        if ((item.date || "").startsWith(nowYm)) {
+          if (item.type === "income") inc += item.amount;
+          else exp += item.amount;
+        }
+      });
+      document.getElementById("sumIncome").textContent = fmtWon(inc);
+      document.getElementById("sumExpense").textContent = fmtWon(exp);
+      document.getElementById("sumNet").textContent = fmtWon(inc - exp);
+      if (ledger.length === 0) {
+        ledgerList.innerHTML = `<li style="color:var(--muted);justify-content:center;">아직 기록이 없어요. 위에서 바로 적어 보세요!</li>`;
+        return;
+      }
+      ledgerList.innerHTML = ledger.map((item, i) => `
+        <li>
+          <div class="ledger-meta">
+            <span>${item.title}</span>
+            <small>${item.date}</small>
+          </div>
+          <div class="ledger-right">
+            <strong class="${item.type === "income" ? "inc" : "exp"}">${item.type === "income" ? "+" : "-"}${fmtWon(item.amount)}</strong>
+            <button class="del-btn" data-idx="${i}" title="삭제">×</button>
+          </div>
+        </li>
+      `).join("");
+    }
+    document.getElementById("ledgerForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const type = document.getElementById("ledgerType").value;
+      const title = document.getElementById("ledgerTitle").value.trim();
+      const amount = parseInt(document.getElementById("ledgerAmount").value, 10);
+      if (!title || !amount || amount <= 0) return;
+      const today = new Date().toISOString().slice(0, 10);
+      ledger.unshift({ type, title, amount, date: today });
+      document.getElementById("ledgerTitle").value = "";
+      document.getElementById("ledgerAmount").value = "";
+      saveLedger();
+    });
+    ledgerList.addEventListener("click", (e) => {
+      if (!e.target.classList.contains("del-btn")) return;
+      ledger.splice(Number(e.target.dataset.idx), 1);
+      saveLedger();
+    });
+    renderLedger();
+  </script>
+</body>
+</html>
