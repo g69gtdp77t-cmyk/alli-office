@@ -359,7 +359,7 @@
   <div class="wrap">
     <div class="topbar">
       <div class="brand"><span class="dot"></span>알리의 비서실</div>
-      <div class="updated">2026.12.01 (화)</div>
+      <div class="updated">2026.12.02 (수)</div>
     </div>
 
     <div class="sec-head" style="margin-top:4px;">
@@ -396,7 +396,7 @@
 
     <div class="card hero">
       <div class="speech">
-        좋은 아침이에요! 오늘 미세먼지가 '나쁨'이라 마스크 꼭 챙기시고, 오후 2~3시 도심 집회 시간대만 피해 다니세요.
+        좋은 아침이에요! 오늘 미세먼지 '좋음', 낮 13°C까지 올라 한낮 배달은 편해요. 밤 11시쯤 약한 비가 오니 우비만 챙기고, 저녁 7시 인근 집회 시간대만 피해 다니세요.
       </div>
       <img class="hero-img" src="alli-office.jpg" alt="알리의 비서실" />
     </div>
@@ -404,23 +404,23 @@
     <div class="grid-4">
       <div class="stat">
         <div class="stat-label">🌤️ 오늘 날씨</div>
-        <div class="stat-val">8°C → 12°C</div>
-        <div class="stat-sub">미세먼지 <span class="warn">나쁨</span> (94/53)</div>
+        <div class="stat-val">3°C → 13°C</div>
+        <div class="stat-sub">미세먼지 <span style="color:var(--green);font-weight:700;">좋음</span> (18/10)</div>
       </div>
       <div class="stat">
         <div class="stat-label">🛵 도로 · 집회</div>
         <div class="stat-val">통제 0건</div>
-        <div class="stat-sub">14~15시 집회 주의</div>
+        <div class="stat-sub">19~20시 인근 집회 주의</div>
       </div>
       <div class="stat">
         <div class="stat-label">📋 산재보험 지원</div>
-        <div class="stat-val">D-6 (12/7)</div>
+        <div class="stat-val">D-5 (12/7)</div>
         <div class="stat-sub">최대 10만 원 지원</div>
       </div>
       <div class="stat">
         <div class="stat-label">📝 블로그 조회수</div>
-        <div class="stat-val" id="blogStatVal">오늘 2명</div>
-        <div class="stat-sub">전체 1,017명 · 12/7 애드포스트</div>
+        <div class="stat-val" id="blogStatVal">오늘 4명</div>
+        <div class="stat-sub">전체 1,030명 · 12/7 애드포스트</div>
       </div>
     </div>
 
@@ -467,15 +467,23 @@
         badge: "진행 중",
         badgeClass: "b-active",
         title: "배달노동자 산재보험료 지원",
-        desc: "구청 통화 완료: 관할 주소 명기 지사 재직증명서 제출 시 신청 가능, 예산 잔여 확인.",
+        desc: "구청 통화 완료: 관할 주소 명기 지사 재직증명서 제출 시 신청 가능, 예산 잔여 확인. 신청 마감 12/7(D-5)이라 이번 주가 사실상 마지막.",
         next: "다음: 재직증명서 · 경기도 중복 수령 여부 · 정산내역서 · 계좌 전달 시 신청서 작성"
+      },
+      {
+        status: "wait",
+        badge: "발표 대기",
+        badgeClass: "b-wait",
+        title: "레뷰(REVU) 배송형 체험단",
+        desc: "12/2 새벽 배송형 17건 신청 완료(신청중 17 · 미선정 0). 발표는 12/4 3건 · 12/7 9건 · 12/8 5건.",
+        next: "다음: 발표일 15:00에 알리가 당첨 여부 확인해 알려드려요"
       },
       {
         status: "wait",
         badge: "초대 대기",
         badgeClass: "b-wait",
         title: "쿠팡체험단 & 리뷰 현황",
-        desc: "리뷰 123건 · 43,102점 (랭킹 109,974등) 달성. 11/30 기준 체험단 아직 미선정.",
+        desc: "리뷰 123건 · 43,102점 달성(11/28 기준). 11/30 확인까지 체험단 미선정, 12/1~2 새 소식 없음.",
         next: "다음: 초대 알림(문자·푸시) 오면 알리가 상품 선정"
       },
       {
@@ -483,8 +491,8 @@
         badge: "12/7 예약",
         badgeClass: "b-wait",
         title: "네이버 블로그 · 애드포스트",
-        desc: "11/30 구피 영상 글(큰 스티커 3개) 공개 완료, 배달 일기 글(핸들토시 링크·스티커) 임시저장 완료.",
-        next: "다음: 임시저장 배달 글 발행하기 · 12/7 10:30 애드포스트 신청 예정"
+        desc: "공개 글 28개, 12/1 방문자 11명(조회 36회). 12/1 밤~12/2 새벽 배달 일기 3편 공개 완료.",
+        next: "다음: 공개 글 30개까지 채우기 · 12/7 10:30 애드포스트 신청 예정"
       }
     ];
 
