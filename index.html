@@ -359,7 +359,7 @@
   <div class="wrap">
     <div class="topbar">
       <div class="brand"><span class="dot"></span>알리의 비서실</div>
-      <div class="updated">2026.12.03 (목)</div>
+      <div class="updated">2026.12.04 (금)</div>
     </div>
 
     <div class="sec-head" style="margin-top:4px;">
@@ -396,7 +396,7 @@
 
     <div class="card hero">
       <div class="speech">
-        좋은 아침이에요! 오전 9시까지 이슬비가 내린 뒤 낮엔 12°C까지 올라 맑아져요. 오후 5~9시 국회 일대 대규모 행사로 버스정류장이 09~22시 폐쇄되니 저녁 피크 때 참고하시고, 배민 라이더 축제 사전 미션은 오늘 15시 마감이에요!
+        좋은 아침이에요, 금요일이에요! 아침 2°C에서 낮엔 10°C까지 올라가지만 초미세먼지가 '나쁨'이라 마스크는 꼭 챙기세요. 도로 통제는 0건이고, 오늘 오후 3시 레뷰 체험단 1차 발표를 확인해서 바로 알려드릴게요!
       </div>
       <img class="hero-img" src="alli-office.jpg" alt="알리의 비서실" />
     </div>
@@ -404,23 +404,23 @@
     <div class="grid-4">
       <div class="stat">
         <div class="stat-label">🌤️ 오늘 날씨</div>
-        <div class="stat-val">10°C → 12°C</div>
-        <div class="stat-sub">오전 비 후 맑음 · 미세먼지 <span style="color:var(--amber);font-weight:700;">보통</span> (36/24)</div>
+        <div class="stat-val">2°C → 10°C</div>
+        <div class="stat-sub">맑음 · 초미세먼지 <span style="color:var(--red);font-weight:700;">나쁨</span> (36) · 내일 비</div>
       </div>
       <div class="stat">
         <div class="stat-label">🛵 도로 · 집회</div>
         <div class="stat-val">차로 통제 0건</div>
-        <div class="stat-sub">17~21시 국회 일대 행사 · 정류장 폐쇄</div>
+        <div class="stat-sub">저녁 19:30~20:30 신도림역 집회 500명</div>
       </div>
       <div class="stat">
         <div class="stat-label">📋 산재보험 지원</div>
-        <div class="stat-val">~12/7 마감</div>
-        <div class="stat-sub">D-4 · 서류 제출 대기</div>
+        <div class="stat-val">~12/7 마감 · D-3</div>
+        <div class="stat-sub">서류 준비되면 바로 신청</div>
       </div>
       <div class="stat">
         <div class="stat-label">📝 블로그 조회수</div>
-        <div class="stat-val" id="blogStatVal">오늘 1명</div>
-        <div class="stat-sub">어제 10명(12회) · 누적 1,038명</div>
+        <div class="stat-val" id="blogStatVal">오늘 2명(조회 7)</div>
+        <div class="stat-sub">어제 4명(4회) · 누적 1,043명</div>
       </div>
     </div>
 
@@ -464,35 +464,27 @@
     const TASKS = [
       {
         status: "active",
-        badge: "진행 중",
+        badge: "12/7 마감",
         badgeClass: "b-active",
         title: "배달노동자 산재보험료 지원",
-        desc: "구청 통화 완료: 관할 주소 명기 지사 재직증명서 제출 시 신청 가능, 예산 잔여 확인. 신청 마감 12/7(D-4)이라 이번 주가 사실상 마지막.",
-        next: "다음: 재직증명서 · 경기도 중복 수령 여부 · 정산내역서 · 계좌 전달 시 신청서 작성"
+        desc: "신청 자격·제출 서류 확인 완료. 신청 마감 12/7(D-3)이라 이번 주말이 사실상 마지막이에요.",
+        next: "다음: 재직증명서 등 서류 도착하면 신청서 작성 · 12/7까지 제출"
       },
       {
         status: "wait",
-        badge: "초대 대기",
+        badge: "오늘 15시 발표",
         badgeClass: "b-wait",
-        title: "쿠팡체험단 & 리뷰 현황",
-        desc: "리뷰 123건 · 43,102점 달성(11/28 기준). 11/30 확인까지 체험단 미선정.",
-        next: "다음: 초대 알림(문자·푸시) 오면 알리가 상품 선정"
+        title: "레뷰 체험단 17건 & 쿠팡체험단",
+        desc: "배송형 17건 신청 완료(신청중 17 · 미선정 0). 발표는 12/4 3건 · 12/7 9건 · 12/8 5건. 쿠팡체험단은 초대 대기 중.",
+        next: "다음: 오늘 15:00 레뷰 1차 발표 확인해서 바로 알려드려요"
       },
       {
         status: "wait",
-        badge: "12/7 예약",
+        badge: "12/7 신청",
         badgeClass: "b-wait",
         title: "네이버 블로그 · 애드포스트",
-        desc: "공개 글 28개 · 이웃 71명. 12/2 방문자 10명(조회 12회), 12/3 아침 현재 1명. 누적 1,038명.",
-        next: "다음: 공개 글 30개까지 채우기 · 12/7 10:30 애드포스트 신청 예정"
-      },
-      {
-        status: "wait",
-        badge: "발표 대기",
-        badgeClass: "b-wait",
-        title: "레뷰(REVU) 배송형 체험단",
-        desc: "12/2 새벽 배송형 17건 신청 완료(신청중 17 · 미선정 0). 발표는 12/4 3건 · 12/7 9건 · 12/8 5건.",
-        next: "다음: 발표일 15:00에 알리가 당첨 여부 확인해 알려드려요"
+        desc: "44건 배달 일기 임시저장 완료(존댓말로 다듬어 저장). 공개 글 28개 · 누적 방문 1,043명.",
+        next: "다음: 임시저장 글 발행하기 · 12/7 10:30 애드포스트 신청"
       }
     ];
 
