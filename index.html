@@ -347,6 +347,151 @@
       cursor: pointer;
       padding: 2px 4px;
     }
+    .sec-note {
+      font-size: 11.5px;
+      color: var(--muted);
+      font-weight: 600;
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .contest-item {
+      display: block;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin-bottom: 9px;
+      text-decoration: none;
+      color: inherit;
+      box-shadow: 0 2px 8px rgba(30, 29, 36, 0.03);
+    }
+    .contest-item:active { opacity: 0.85; }
+    .contest-item.past { opacity: 0.55; }
+    .contest-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .contest-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      line-height: 1.35;
+    }
+    .contest-title .host {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-top: 1px;
+    }
+    .dday {
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .d-red { background: var(--red-soft); color: var(--red); }
+    .d-amber { background: var(--amber-soft); color: var(--amber); }
+    .d-lilac { background: var(--lilac-soft); color: var(--lilac); }
+    .d-grey { background: #F1F0EE; color: var(--muted); }
+    .contest-meta {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 5px;
+    }
+    .contest-meta strong { color: var(--text); font-weight: 700; }
+    .contest-badges {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+    .b-ai-yes { background: var(--green-soft); color: var(--green); }
+    .b-ai-none { background: #F1F0EE; color: var(--muted); }
+    .b-ai-ban { background: var(--red-soft); color: var(--red); }
+    .contest-open {
+      margin-left: auto;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--lilac);
+      white-space: nowrap;
+    }
+    .contest-foot {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin: 2px 2px 0;
+      line-height: 1.45;
+    }
+    .rev-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .rev-head .btn {
+      padding: 5px 10px;
+      font-size: 11.5px;
+    }
+    .delivery-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 9px 2px;
+      border-bottom: 1px solid #F3F0EA;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .delivery-row strong {
+      color: var(--text);
+      font-weight: 800;
+      font-size: 14px;
+      font-variant-numeric: tabular-nums;
+    }
+    .rev-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 8px;
+      line-height: 1.45;
+    }
+    .rev-divider {
+      height: 1px;
+      background: var(--border);
+      margin: 12px 0 10px;
+    }
+    .rev-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 0;
+      border-bottom: 1px solid #F3F0EA;
+    }
+    .rev-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    .rev-left {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    .rev-name {
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+    .rev-left small {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 1px;
+      word-break: keep-all;
+    }
     .footer {
       text-align: center;
       font-size: 11.5px;
@@ -395,6 +540,57 @@
       <ul class="ledger-list" id="ledgerList"></ul>
     </div>
 
+    <div class="sec-head">
+      <div class="sec-title">💵 수익 현황</div>
+      <div class="sec-note">12월</div>
+    </div>
+    <div class="card">
+      <div class="rev-head">
+        <span class="stat-label" style="margin:0;">🛵 배달 정산 (최근)</span>
+        <button class="btn btn-sub" id="toLedgerBtn" type="button">가계부에 기록</button>
+      </div>
+      <div class="delivery-row"><span>최근 정산 · 68건</span><strong>306,350원</strong></div>
+      <div class="delivery-row"><span>그 전 정산 · 43건</span><strong>167,590원</strong></div>
+      <div class="rev-sub">정산금은 가계부 수입에 적어 두면 이번 달 남은 금액이 바로 맞춰져요.</div>
+      <div class="rev-divider"></div>
+      <div class="stat-label">📈 부업 · 제휴</div>
+      <div class="rev-item">
+        <div class="rev-left">
+          <span class="rev-name">네이버 쇼핑 커넥트</span>
+          <small>블로그 연동 중 · 방수 우비·열선그립 등</small>
+        </div>
+        <span class="badge b-wait">연동 중</span>
+      </div>
+      <div class="rev-item">
+        <div class="rev-left">
+          <span class="rev-name">쿠팡 파트너스</span>
+          <small>12월 누적 · 매일 22:00 자동 확인</small>
+        </div>
+        <span class="badge b-ai-none">₩0</span>
+      </div>
+      <div class="rev-item">
+        <div class="rev-left">
+          <span class="rev-name">레뷰 체험단</span>
+          <small>14건 발표 대기 · 12/7·12/8 발표, 3건 미선정</small>
+        </div>
+        <span class="badge b-active">대기</span>
+      </div>
+      <div class="rev-item">
+        <div class="rev-left">
+          <span class="rev-name">네이버 애드포스트</span>
+          <small>12/7 오전 신청 예정</small>
+        </div>
+        <span class="badge b-active">신청 예정</span>
+      </div>
+      <div class="rev-item">
+        <div class="rev-left">
+          <span class="rev-name">쿠팡체험단</span>
+          <small>초대 대기 중 · 리뷰 123건</small>
+        </div>
+        <span class="badge b-wait">대기</span>
+      </div>
+    </div>
+
     <div class="card hero">
       <div class="speech">
         일요일 아침이에요! 오늘은 흐림 10°C로 시작해 낮엔 13°C까지 올라가요. 저녁 8시까지는 비가 없다가 9시쯤 이슬비가 시작되니 밤에 나가실 땐 우산 챙기세요. 원효대교 상행 1차로는 07~16시 보수 공사라 그 시간엔 우회하는 게 나아요. 산재보험료 지원은 내일 12/7 마감(D-1)이니 서류만 오면 바로 신청할게요!
@@ -423,6 +619,15 @@
         <div class="stat-val" id="blogStatVal">전체 1,061명</div>
         <div class="stat-sub">어제 8명(8조회) · 발행 30개</div>
       </div>
+    </div>
+
+    <div class="sec-head">
+      <div class="sec-title">🏆 공모전 레이더</div>
+      <div class="sec-note">마감 임박순</div>
+    </div>
+    <div id="contestList"></div>
+    <div class="contest-foot">
+      공식 공고에서 확인한 9건이에요. 상금·마감 시각은 접수 전에 공고에서 한 번 더 확인하세요.
     </div>
 
     <div class="sec-head">
@@ -575,6 +780,66 @@
       saveMemos();
     });
     renderMemos();
+
+    // Ledger shortcut from the revenue card
+    document.getElementById("toLedgerBtn").addEventListener("click", () => {
+      document.getElementById("ledgerType").value = "income";
+      const title = document.getElementById("ledgerTitle");
+      title.scrollIntoView({ behavior: "smooth", block: "center" });
+      setTimeout(() => title.focus({ preventScroll: true }), 450);
+    });
+
+    // Contest radar
+    const CONTESTS = [
+      { name: "아산시 시민참여 온라인 플랫폼 명칭 공모", host: "아산시", due: "2026-12-07T18:00:00+09:00", dueText: "12/7(월) 18:00", prize: "최우수 20만 · 우수 2명 각 10만", ai: "none", url: "https://asan.go.kr/main/cms/?m_mode=view&mgt_no=81897&no=257" },
+      { name: "밀양아리랑대축제 AI 포스터 공모전", host: "밀양시", due: "2026-12-11T18:00:00+09:00", dueText: "12/11(금) 18:00", prize: "총 90만 (최우수 50만)", ai: "yes", url: "https://www.miryang.go.kr/web/eMinwonView.do?idx=61547&mnNo=20903000000" },
+      { name: "호남권 반도체 산업단지 브랜드 명칭", host: "전남테크노파크", due: "2026-12-11T18:00:00+09:00", dueText: "12/11(금) 18:00", prize: "대상 100만", ai: "none", url: "https://www.jntp.or.kr/base/board/read?boardManagementNo=16&boardNo=5266&menuLevel=2&menuNo=60" },
+      { name: "경찰청 인권주간 인권 슬로건", host: "경찰청", due: "2026-12-11T23:59:00+09:00", dueText: "12/11(금) · 시각 미기재", prize: "우수작 50명 각 1만원권", ai: "none", url: "https://www.xn--289a5dus764b7lni7be2a77vf6ad95d.kr/" },
+      { name: "선봄 AI 박람회 — AI로 만든 서비스·부업 상품", host: "선봄(SEONBOM)", due: "2026-12-14T23:59:00+09:00", dueText: "12/14(월) 24:00", prize: "총 20만 (1등 10만)", ai: "yes", url: "https://seonbom.com/expo" },
+      { name: "제60회 단종문화제 슬로건 공모전", host: "영월문화관광재단", due: "2026-12-17T23:59:00+09:00", dueText: "12/17(목) · 시각 미기재", prize: "총 200만 (대상 100만)", ai: "none", url: "https://www.ywcf.or.kr/cultural-events/242" },
+      { name: "제주중앙여중 새 학교 이름 공모", host: "제주중앙여자중학교", due: "2026-12-18T18:00:00+09:00", dueText: "12/18(금) 18:00", prize: "총 105만 (6명)", ai: "none", url: "https://school.jje.go.kr/jag/na/ntt/selectNttInfo.do?mi=106988&nttSn=40785149" },
+      { name: "국민추천제 첫 문장 홍보 문구 공모", host: "인사혁신처", due: "2026-12-31T23:59:00+09:00", dueText: "12/31(목) · 시각 미확인", prize: "최우수 2점 각 10만 상당", ai: "none", url: "https://modu.go.kr/front/epilogue/epilogueBbsViewPage.do?bbs_id=b90925b6921b4beab276cb8f93fa2466" },
+      { name: "전세사기 ZERO 챌린지 수기 공모전", host: "KB국민은행·HUG", due: "2026-12-31T23:59:00+09:00", dueText: "12/31(목) 23:59", prize: "총 1,200만 (대상 300만)", ai: "ban", url: "https://www.sapiens.or.kr/zero/" }
+    ];
+    const AI_LABEL = {
+      yes: { text: "AI 필수", cls: "b-ai-yes" },
+      none: { text: "AI 조건 미기재", cls: "b-ai-none" },
+      ban: { text: "AI 대필 금지", cls: "b-ai-ban" }
+    };
+    const contestList = document.getElementById("contestList");
+    function renderContests() {
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const items = CONTESTS.map(c => {
+        const due = new Date(c.due);
+        const dueDay = new Date(due.getFullYear(), due.getMonth(), due.getDate());
+        const diff = Math.round((dueDay - today) / 86400000);
+        return { c, due, diff, past: due < now };
+      });
+      items.sort((a, b) => {
+        if (a.past !== b.past) return a.past ? 1 : -1;
+        return a.past ? b.due - a.due : a.due - b.due;
+      });
+      contestList.innerHTML = items.map(({ c, diff, past }) => {
+        const dCls = past ? "d-grey" : diff <= 3 ? "d-red " : diff <= 7 ? "d-amber" : "d-lilac";
+        const dTxt = past ? "마감" : diff === 0 ? "오늘 마감" : `D-${diff}`;
+        const ai = AI_LABEL[c.ai] || AI_LABEL.none;
+        return `
+          <a class="contest-item${past ? " past" : ""}" href="${c.url}" target="_blank" rel="noopener noreferrer">
+            <div class="contest-top">
+              <div class="contest-title">${c.name}<span class="host">${c.host}</span></div>
+              <span class="dday ${dCls}">${dTxt}</span>
+            </div>
+            <div class="contest-meta">마감 <strong>${c.dueText}</strong> · ${c.prize}</div>
+            <div class="contest-badges">
+              <span class="badge ${ai.cls}">${ai.text}</span>
+              <span class="contest-open">공고 열기 ↗</span>
+            </div>
+          </a>
+        `;
+      }).join("");
+    }
+    renderContests();
 
     // LocalStorage Ledger
     let ledger = JSON.parse(localStorage.getItem("alli_ledger_v1") || "[]");
