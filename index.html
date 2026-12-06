@@ -435,6 +435,146 @@
       gap: 8px;
       margin-bottom: 4px;
     }
+    .rev-summary {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .rev-sum {
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .rev-sum-in { background: #EFF5FF; border: 1px solid #D8E6FF; }
+    .rev-sum-out { background: #FFF4F4; border: 1px solid #FAD8D8; }
+    .rev-tag {
+      align-self: flex-start;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      letter-spacing: -0.01em;
+    }
+    .tag-in { background: #DBEAFE; color: #1D4ED8; }
+    .tag-out { background: var(--red-soft); color: var(--red); }
+    .rev-amount {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.25;
+    }
+    .rev-sum small {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .rev-net {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+      background: #FAF9F6;
+      border-radius: 10px;
+      padding: 7px 10px;
+      margin: 10px 0 2px;
+    }
+    .rev-net strong {
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    .rev-block {
+      border-radius: 16px;
+      padding: 12px;
+      margin-top: 12px;
+    }
+    .rev-block-in {
+      background: #FBFDFF;
+      border: 1px solid #E1ECFF;
+      border-left: 3px solid #3B82F6;
+    }
+    .rev-block-out {
+      background: #FFFCFC;
+      border: 1px solid #FBE3E3;
+      border-left: 3px solid var(--red);
+    }
+    .rev-block-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .rev-block-head .btn {
+      padding: 4px 9px;
+      font-size: 11px;
+    }
+    .rev-block-sum {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .rev-block-sum strong {
+      font-size: 13.5px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    .rev-subhead {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--muted);
+      margin: 14px 2px 2px;
+    }
+    .rev-list {
+      list-style: none;
+      padding: 0;
+      margin: 4px 0 0;
+    }
+    .rev-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 2px;
+      border-bottom: 1px solid #F3F0EA;
+      font-size: 13px;
+    }
+    .rev-list li:last-child { border-bottom: none; }
+    .rev-list-meta {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    .rev-list-meta span { word-break: keep-all; }
+    .rev-list-meta small { font-size: 11px; color: var(--muted); }
+    .rev-list strong {
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .rev-list .rev-list-empty {
+      color: var(--muted);
+      font-size: 12px;
+      justify-content: center;
+      padding: 10px 0;
+      border-bottom: none;
+    }
+    .rev-empty {
+      font-size: 12px;
+      color: var(--muted);
+      background: #FAF9F6;
+      border-radius: 10px;
+      padding: 10px;
+      line-height: 1.45;
+      margin-top: 8px;
+    }
+    .btn-in { background: #2563EB; color: #FFF; }
+    .btn-out { background: var(--red); color: #FFF; }
     .rev-head .btn {
       padding: 5px 10px;
       font-size: 11.5px;
@@ -492,6 +632,46 @@
       margin-top: 1px;
       word-break: keep-all;
     }
+    .app-count {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .app-count-box {
+      background: #FAF9F6;
+      border-radius: 12px;
+      padding: 9px 6px;
+      text-align: center;
+    }
+    .app-count-box small {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+    .app-count-box strong {
+      font-size: 17px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    .app-count-box strong.miss { color: #9A96A6; }
+    .app-item {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 11px 12px;
+      margin-bottom: 8px;
+    }
+    .app-item:last-child { margin-bottom: 0; }
+    .app-item .task-desc { margin-top: 2px; }
+    .b-miss { background: #F1F0EE; color: #6E6B7B; }
+    .app-foot {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 10px;
+      line-height: 1.45;
+    }
     .footer {
       text-align: center;
       font-size: 11.5px;
@@ -542,53 +722,152 @@
 
     <div class="sec-head">
       <div class="sec-title">💵 수익 현황</div>
-      <div class="sec-note">12월</div>
+      <div class="sec-note"><span id="revMonthLabel">12월</span> · 가계부 연동</div>
     </div>
     <div class="card">
-      <div class="rev-head">
-        <span class="stat-label" style="margin:0;">🛵 배달 정산 (최근)</span>
-        <button class="btn btn-sub" id="toLedgerBtn" type="button">가계부에 기록</button>
-      </div>
-      <div class="delivery-row"><span>최근 정산 · 68건</span><strong>306,350원</strong></div>
-      <div class="delivery-row"><span>그 전 정산 · 43건</span><strong>167,590원</strong></div>
-      <div class="rev-sub">정산금은 가계부 수입에 적어 두면 이번 달 남은 금액이 바로 맞춰져요.</div>
-      <div class="rev-divider"></div>
-      <div class="stat-label">📈 부업 · 제휴</div>
-      <div class="rev-item">
-        <div class="rev-left">
-          <span class="rev-name">네이버 쇼핑 커넥트</span>
-          <small>블로그 연동 중 · 방수 우비·열선그립 등</small>
+      <div class="rev-summary">
+        <div class="rev-sum rev-sum-in">
+          <span class="rev-tag tag-in">수입</span>
+          <strong class="rev-amount inc" id="revIn">0원</strong>
+          <small>이번 달 · 가계부 기록</small>
         </div>
-        <span class="badge b-wait">연동 중</span>
-      </div>
-      <div class="rev-item">
-        <div class="rev-left">
-          <span class="rev-name">쿠팡 파트너스</span>
-          <small>12월 누적 · 매일 22:00 자동 확인</small>
+        <div class="rev-sum rev-sum-out">
+          <span class="rev-tag tag-out">지출</span>
+          <strong class="rev-amount exp" id="revOut">0원</strong>
+          <small>이번 달 · 가계부 기록</small>
         </div>
-        <span class="badge b-ai-none">₩0</span>
       </div>
-      <div class="rev-item">
-        <div class="rev-left">
-          <span class="rev-name">레뷰 체험단</span>
-          <small>14건 발표 대기 · 12/7·12/8 발표, 3건 미선정</small>
+      <div class="rev-net">이번 달 남은 금액 <strong id="revNet">0원</strong></div>
+
+      <div class="rev-block rev-block-in">
+        <div class="rev-block-head">
+          <span class="rev-tag tag-in">수입</span>
+          <span class="rev-block-sum">합계 <strong class="inc" id="revInTotal">0원</strong></span>
         </div>
-        <span class="badge b-active">대기</span>
-      </div>
-      <div class="rev-item">
-        <div class="rev-left">
-          <span class="rev-name">네이버 애드포스트</span>
-          <small>12/7 오전 신청 예정</small>
+
+        <div class="rev-head" style="margin-top:12px;">
+          <span class="stat-label" style="margin:0;">🛵 배달 정산 (최근)</span>
+          <button class="btn btn-in" id="toLedgerBtn" type="button">가계부에 기록</button>
         </div>
-        <span class="badge b-active">신청 예정</span>
-      </div>
-      <div class="rev-item">
-        <div class="rev-left">
-          <span class="rev-name">쿠팡체험단</span>
-          <small>초대 대기 중 · 리뷰 123건</small>
+        <div class="delivery-row"><span>최근 정산 · 68건</span><strong class="inc">306,350원</strong></div>
+        <div class="delivery-row"><span>그 전 정산 · 43건</span><strong class="inc">167,590원</strong></div>
+        <div class="rev-sub">정산금을 가계부에 수입으로 적으면 위 수입 합계에 바로 더해져요.</div>
+
+        <div class="rev-subhead">📈 부업 · 제휴 (수입원)</div>
+        <div class="rev-item">
+          <div class="rev-left">
+            <span class="rev-name">네이버 쇼핑 커넥트</span>
+            <small>블로그 연동 중 · 방수 우비·열선그립 등</small>
+          </div>
+          <span class="badge b-wait">연동 중</span>
         </div>
-        <span class="badge b-wait">대기</span>
+        <div class="rev-item">
+          <div class="rev-left">
+            <span class="rev-name">쿠팡 파트너스</span>
+            <small>12월 누적 · 매일 22:00 자동 확인</small>
+          </div>
+          <span class="badge b-ai-none">₩0</span>
+        </div>
+        <div class="rev-item">
+          <div class="rev-left">
+            <span class="rev-name">레뷰 체험단</span>
+            <small>14건 발표 대기 · 12/7·12/8 발표, 3건 미선정</small>
+          </div>
+          <span class="badge b-active">대기</span>
+        </div>
+        <div class="rev-item">
+          <div class="rev-left">
+            <span class="rev-name">네이버 애드포스트</span>
+            <small>12/7 오전 신청 예정</small>
+          </div>
+          <span class="badge b-active">신청 예정</span>
+        </div>
+        <div class="rev-item">
+          <div class="rev-left">
+            <span class="rev-name">쿠팡체험단</span>
+            <small>초대 대기 중 · 리뷰 123건</small>
+          </div>
+          <span class="badge b-wait">대기</span>
+        </div>
+
+        <div class="rev-subhead">📒 가계부에 적은 수입</div>
+        <ul class="rev-list" id="revIncomeList"></ul>
       </div>
+
+      <div class="rev-block rev-block-out">
+        <div class="rev-block-head">
+          <span class="rev-tag tag-out">지출</span>
+          <span style="display:flex;align-items:center;gap:8px;">
+            <span class="rev-block-sum">합계 <strong class="exp" id="revOutTotal">0원</strong></span>
+            <button class="btn btn-out" id="toExpenseBtn" type="button">지출 기록</button>
+          </span>
+        </div>
+        <ul class="rev-list" id="revExpenseList"></ul>
+        <div class="rev-empty" id="revExpenseEmpty">기록된 지출 없음 · 위 가계부에서 지출을 적으면 여기에 바로 반영돼요</div>
+      </div>
+    </div>
+
+    <div class="sec-head">
+      <div class="sec-title">📋 신청·발표 현황</div>
+      <div class="sec-note">됐나 안 됐나</div>
+    </div>
+    <div class="card">
+      <div class="app-count">
+        <div class="app-count-box">
+          <small>선정</small>
+          <strong style="color:var(--green)">0</strong>
+        </div>
+        <div class="app-count-box">
+          <small>발표 대기</small>
+          <strong style="color:var(--amber)">14</strong>
+        </div>
+        <div class="app-count-box">
+          <small>미선정</small>
+          <strong class="miss">4</strong>
+        </div>
+      </div>
+
+      <div class="app-item">
+        <div class="task-top">
+          <div class="task-title">레뷰 체험단 1차 · 3건</div>
+          <span class="badge b-miss">미선정</span>
+        </div>
+        <p class="task-desc">12/4 발표 · 베테랑 칼국수, 주파집 멀티탭, 보타랩 바디워시</p>
+      </div>
+
+      <div class="app-item">
+        <div class="task-top">
+          <div class="task-title">레뷰 체험단 남은 14건</div>
+          <span class="badge b-active">대기</span>
+        </div>
+        <p class="task-desc">12/7 9건 · 12/8 5건 발표 예정</p>
+      </div>
+
+      <div class="app-item">
+        <div class="task-top">
+          <div class="task-title">쿠팡체험단</div>
+          <span class="badge b-miss">미선정 · 초대 대기</span>
+        </div>
+        <p class="task-desc">이번 신청 미선정 · 리뷰 123건 · 새 초대가 오면 다시 신청</p>
+      </div>
+
+      <div class="app-item">
+        <div class="task-top">
+          <div class="task-title">네이버 애드포스트</div>
+          <span class="badge b-wait">신청 예정</span>
+        </div>
+        <p class="task-desc">12/7 10:30 신청 · 심사 결과 나오면 여기에 표시</p>
+      </div>
+
+      <div class="app-item">
+        <div class="task-top">
+          <div class="task-title">공모전 응모작</div>
+          <span class="badge b-wait">응모 대기</span>
+        </div>
+        <p class="task-desc">아직 응모 전 · 응모하면 접수번호·발표일·당첨 여부를 여기에 적어 둘게요</p>
+      </div>
+
+      <div class="app-foot">선정되면 상품 도착·리뷰 마감일도 여기서 함께 챙길게요.</div>
     </div>
 
     <div class="card hero">
@@ -781,13 +1060,15 @@
     });
     renderMemos();
 
-    // Ledger shortcut from the revenue card
-    document.getElementById("toLedgerBtn").addEventListener("click", () => {
-      document.getElementById("ledgerType").value = "income";
+    // Ledger shortcuts from the revenue card (수입 / 지출)
+    function focusLedger(type) {
+      document.getElementById("ledgerType").value = type;
       const title = document.getElementById("ledgerTitle");
       title.scrollIntoView({ behavior: "smooth", block: "center" });
       setTimeout(() => title.focus({ preventScroll: true }), 450);
-    });
+    }
+    document.getElementById("toLedgerBtn").addEventListener("click", () => focusLedger("income"));
+    document.getElementById("toExpenseBtn").addEventListener("click", () => focusLedger("expense"));
 
     // Contest radar
     const CONTESTS = [
@@ -844,19 +1125,31 @@
     // LocalStorage Ledger
     let ledger = JSON.parse(localStorage.getItem("alli_ledger_v1") || "[]");
     const ledgerList = document.getElementById("ledgerList");
+    const revIncomeList = document.getElementById("revIncomeList");
+    const revExpenseList = document.getElementById("revExpenseList");
+    const revExpenseEmpty = document.getElementById("revExpenseEmpty");
     function fmtWon(n) { return Number(n).toLocaleString("ko-KR") + "원"; }
-    function saveLedger() {
-      localStorage.setItem("alli_ledger_v1", JSON.stringify(ledger));
-      renderLedger();
+    function pad2(n) { return String(n).padStart(2, "0"); }
+    function monthKey(d) {
+      const x = d || new Date();
+      return x.getFullYear() + "-" + pad2(x.getMonth() + 1);
+    }
+    function todayStr() {
+      const d = new Date();
+      return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate());
+    }
+    function monthEntries() {
+      const ym = monthKey();
+      return ledger
+        .map((item, idx) => ({ item, idx }))
+        .filter(({ item }) => (item.date || "").slice(0, 7) === ym)
+        .sort((a, b) => (b.item.date || "").localeCompare(a.item.date || "") || b.idx - a.idx);
     }
     function renderLedger() {
-      const nowYm = new Date().toISOString().slice(0, 7);
       let inc = 0, exp = 0;
-      ledger.forEach(item => {
-        if ((item.date || "").startsWith(nowYm)) {
-          if (item.type === "income") inc += item.amount;
-          else exp += item.amount;
-        }
+      monthEntries().forEach(({ item }) => {
+        if (item.type === "income") inc += Number(item.amount) || 0;
+        else exp += Number(item.amount) || 0;
       });
       document.getElementById("sumIncome").textContent = fmtWon(inc);
       document.getElementById("sumExpense").textContent = fmtWon(exp);
@@ -878,14 +1171,48 @@
         </li>
       `).join("");
     }
+    // 수익 현황: 이번 달 수입/지출을 가계부와 실시간으로 맞춘다
+    function renderRevenue() {
+      const entries = monthEntries();
+      const incomes = entries.filter(({ item }) => item.type === "income");
+      const expenses = entries.filter(({ item }) => item.type !== "income");
+      const inc = incomes.reduce((s, { item }) => s + (Number(item.amount) || 0), 0);
+      const exp = expenses.reduce((s, { item }) => s + (Number(item.amount) || 0), 0);
+
+      document.getElementById("revMonthLabel").textContent = Number(monthKey().slice(5, 7)) + "월";
+      document.getElementById("revIn").textContent = fmtWon(inc);
+      document.getElementById("revOut").textContent = fmtWon(exp);
+      document.getElementById("revNet").textContent = fmtWon(inc - exp);
+      document.getElementById("revInTotal").textContent = fmtWon(inc);
+      document.getElementById("revOutTotal").textContent = fmtWon(exp);
+
+      revIncomeList.innerHTML = incomes.length
+        ? incomes.map(({ item }) => `
+          <li>
+            <div class="rev-list-meta"><span>${item.title}</span><small>${item.date}</small></div>
+            <strong class="inc">+${fmtWon(item.amount)}</strong>
+          </li>`).join("")
+        : `<li class="rev-list-empty">가계부에 적은 수입이 아직 없어요</li>`;
+
+      revExpenseList.innerHTML = expenses.map(({ item }) => `
+        <li>
+          <div class="rev-list-meta"><span>${item.title}</span><small>${item.date}</small></div>
+          <strong class="exp">-${fmtWon(item.amount)}</strong>
+        </li>`).join("");
+      revExpenseEmpty.style.display = expenses.length ? "none" : "block";
+    }
+    function saveLedger() {
+      localStorage.setItem("alli_ledger_v1", JSON.stringify(ledger));
+      renderLedger();
+      renderRevenue();
+    }
     document.getElementById("ledgerForm").addEventListener("submit", (e) => {
       e.preventDefault();
       const type = document.getElementById("ledgerType").value;
       const title = document.getElementById("ledgerTitle").value.trim();
       const amount = parseInt(document.getElementById("ledgerAmount").value, 10);
       if (!title || !amount || amount <= 0) return;
-      const today = new Date().toISOString().slice(0, 10);
-      ledger.unshift({ type, title, amount, date: today });
+      ledger.unshift({ type, title, amount, date: todayStr() });
       document.getElementById("ledgerTitle").value = "";
       document.getElementById("ledgerAmount").value = "";
       saveLedger();
@@ -896,6 +1223,7 @@
       saveLedger();
     });
     renderLedger();
+    renderRevenue();
   </script>
 </body>
 </html>
