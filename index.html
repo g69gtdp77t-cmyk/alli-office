@@ -685,7 +685,7 @@
   <div class="wrap">
     <div class="topbar">
       <div class="brand"><span class="dot"></span>알리의 비서실</div>
-      <div class="updated">2026. 12. 06 (일)</div>
+      <div class="updated">2026. 12. 07 (월)</div>
     </div>
 
     <div class="sec-head" style="margin-top:4px;">
@@ -778,9 +778,9 @@
         <div class="rev-item">
           <div class="rev-left">
             <span class="rev-name">네이버 애드포스트</span>
-            <small>12/7 오전 신청 예정</small>
+            <small>12/6 재검수 요청 · 계좌 사본 대기</small>
           </div>
-          <span class="badge b-active">신청 예정</span>
+          <span class="badge b-wait">검수중</span>
         </div>
         <div class="rev-item">
           <div class="rev-left">
@@ -854,9 +854,9 @@
       <div class="app-item">
         <div class="task-top">
           <div class="task-title">네이버 애드포스트</div>
-          <span class="badge b-wait">신청 예정</span>
+          <span class="badge b-wait">검수중</span>
         </div>
-        <p class="task-desc">12/7 10:30 신청 · 심사 결과 나오면 여기에 표시</p>
+        <p class="task-desc">12/6 재검수 요청 · 정산 계좌 사본 대기 · 결과 나오면 여기에 표시</p>
       </div>
 
       <div class="app-item">
@@ -872,31 +872,31 @@
 
     <div class="card hero">
       <div class="speech">
-        일요일 아침이에요! 오늘은 흐림 10°C로 시작해 낮엔 13°C까지 올라가요. 저녁 8시까지는 비가 없다가 9시쯤 이슬비가 시작되니 밤에 나가실 땐 우산 챙기세요. 원효대교 상행 1차로는 07~16시 보수 공사라 그 시간엔 우회하는 게 나아요. 산재보험료 지원은 내일 12/7 마감(D-1)이니 서류만 오면 바로 신청할게요!
+월요일 아침이에요! 오늘은 종일 비 예보가 있어요. 지금은 10°C 보슬비(체감 8°C)이고, 오전 10시부터 저녁 8시까지 비가 이어지면서 낮엔 12°C까지 올라가요(강수 70~87%). 미세먼지는 좋음이니 우산만 챙기고 나가세요. 주요 권역 차로 통제는 0건인데, 오전 8시 국회 앞 선전전과 도심·노량진·강남 쪽 집회는 참고하시고요. 산재보험료 지원은 오늘 12/7 마감이에요! 서류 주시면 바로 신청서 만들어 제출할게요. 오후 3시엔 체험단 9건 발표 확인해서 알려드릴게요.
       </div>
       <img class="hero-img" src="alli-office.jpg" alt="알리의 비서실" />
     </div>
 
     <div class="grid-4">
       <div class="stat">
-        <div class="stat-label">🌤️ 오늘 날씨</div>
-        <div class="stat-val">흐림 10°C → 13°C</div>
-        <div class="stat-sub">체감 9°C · 밤 9시 이슬비 · 미세먼지 좋음</div>
+        <div class="stat-label">🌧️ 오늘 날씨</div>
+        <div class="stat-val">보슬비 10°C → 12°C</div>
+        <div class="stat-sub">체감 8°C · 10~20시 비 70~87% · 미세먼지 좋음</div>
       </div>
       <div class="stat">
         <div class="stat-label">🛵 도로 · 집회</div>
-        <div class="stat-val">실시간 통제 0건</div>
-        <div class="stat-sub">원효대교 상행 1차로 07~16시 보수 · 구로·도심 오전 집회 예정</div>
+        <div class="stat-val">주요 권역 통제 0건</div>
+        <div class="stat-sub">오전 8시 국회 앞 선전전 · 도심·노량진·강남 일부 집회</div>
       </div>
       <div class="stat">
         <div class="stat-label">📋 산재보험 지원</div>
-        <div class="stat-val">~12/7 마감 · D-1</div>
-        <div class="stat-sub">재직증명서·납부내역 서류 대기</div>
+        <div class="stat-val">오늘(12/7) 마감</div>
+        <div class="stat-sub">재직증명서·납부내역 서류 대기 · 오늘 제출</div>
       </div>
       <div class="stat">
         <div class="stat-label">📝 블로그</div>
-        <div class="stat-val" id="blogStatVal">전체 1,061명</div>
-        <div class="stat-sub">어제 8명(8조회) · 발행 30개</div>
+        <div class="stat-val" id="blogStatVal">전체 1,070명</div>
+        <div class="stat-sub">공개글 31개 · 어제 조회 7 · 임시저장 0개</div>
       </div>
     </div>
 
@@ -949,11 +949,11 @@
     const TASKS = [
       {
         status: "active",
-        badge: "12/7 마감",
+        badge: "오늘 마감",
         badgeClass: "b-active",
         title: "배달노동자 산재보험료 지원",
-        desc: "신청 자격·제출 서류 확인 완료. 신청 마감이 내일 12/7(월)이라 오늘이 사실상 마지막이에요.",
-        next: "다음: 서류 전달되면 신청서(.hwpx)·PDF 작성해 12/7까지 제출"
+        desc: "신청 자격·제출 서류 확인 완료. 신청 마감이 오늘 12/7(월)이라 마지막 날이에요.",
+        next: "다음: 서류 전달되면 신청서(.hwpx)·PDF 작성해 오늘 안에 제출"
       },
       {
         status: "wait",
@@ -965,11 +965,11 @@
       },
       {
         status: "wait",
-        badge: "12/7 신청",
+        badge: "검수중",
         badgeClass: "b-wait",
-        title: "블로그 · 애드포스트 · 레뷰",
-        desc: "전체 방문자 1,061명 · 공개 글 30개예요. 레뷰 체험단은 남은 14건이 12/7·12/8 발표 대기 중이에요.",
-        next: "다음: 12/7 10:30 애드포스트 신청 · 레뷰 발표 12/7·12/8 확인"
+        title: "블로그 · 애드포스트",
+        desc: "어제 우중전 68건 글 발행 완료(임시저장 0개) · 전체 방문자 1,070명 · 공개 글 31개예요. 애드포스트는 어제 재검수 요청해서 검수중이에요.",
+        next: "다음: 계좌 사본 오면 애드포스트 정산 계좌 등록 · 오후 3시 레뷰 9건 발표 확인"
       }
     ];
 
