@@ -413,6 +413,7 @@
       flex-wrap: wrap;
     }
     .b-ai-yes { background: var(--green-soft); color: var(--green); }
+    .b-ai-ok { background: var(--lilac-soft); color: var(--lilac); }
     .b-ai-none { background: #F1F0EE; color: var(--muted); }
     .b-ai-ban { background: var(--red-soft); color: var(--red); }
     .contest-open {
@@ -906,7 +907,7 @@
     </div>
     <div id="contestList"></div>
     <div class="contest-foot">
-      공식 공고에서 확인한 9건이에요. 상금·마감 시각은 접수 전에 공고에서 한 번 더 확인하세요.
+      공식 공고에서 확인한 14건이에요. 상금·마감 시각은 접수 전에 공고에서 한 번 더 확인하세요.
     </div>
 
     <div class="sec-head">
@@ -1073,17 +1074,23 @@
     // Contest radar
     const CONTESTS = [
       { name: "아산시 시민참여 온라인 플랫폼 명칭 공모", host: "아산시", due: "2026-12-07T18:00:00+09:00", dueText: "12/7(월) 18:00", prize: "최우수 20만 · 우수 2명 각 10만", ai: "none", url: "https://asan.go.kr/main/cms/?m_mode=view&mgt_no=81897&no=257" },
+      { name: "한전KPS 환경사랑 AI 웹툰·포스터 공모전", host: "한전KPS", due: "2026-12-09T23:59:00+09:00", dueText: "12/9(수) · 시각 미기재", prize: "최우수 30만 · 우수 20만 · 장려 10만", ai: "yes", url: "https://www.kps.co.kr/web/Board/48315/detailView.do?pageIndex=1&menu=2467" },
       { name: "밀양아리랑대축제 AI 포스터 공모전", host: "밀양시", due: "2026-12-11T18:00:00+09:00", dueText: "12/11(금) 18:00", prize: "총 90만 (최우수 50만)", ai: "yes", url: "https://www.miryang.go.kr/web/eMinwonView.do?idx=61547&mnNo=20903000000" },
       { name: "호남권 반도체 산업단지 브랜드 명칭", host: "전남테크노파크", due: "2026-12-11T18:00:00+09:00", dueText: "12/11(금) 18:00", prize: "대상 100만", ai: "none", url: "https://www.jntp.or.kr/base/board/read?boardManagementNo=16&boardNo=5266&menuLevel=2&menuNo=60" },
       { name: "경찰청 인권주간 인권 슬로건", host: "경찰청", due: "2026-12-11T23:59:00+09:00", dueText: "12/11(금) · 시각 미기재", prize: "우수작 50명 각 1만원권", ai: "none", url: "https://www.xn--289a5dus764b7lni7be2a77vf6ad95d.kr/" },
+      { name: "2026 국가시범도시 AI 아이디어·기술 공모전 — Track 01 국민 아이디어", host: "스마트도시협회", due: "2026-12-14T18:00:00+09:00", dueText: "12/14(월) 18:00", prize: "총 240만 (대상 100만)", ai: "ok", url: "https://smartcity-ai.kr/notice" },
       { name: "선봄 AI 박람회 — AI로 만든 서비스·부업 상품", host: "선봄(SEONBOM)", due: "2026-12-14T23:59:00+09:00", dueText: "12/14(월) 24:00", prize: "총 20만 (1등 10만)", ai: "yes", url: "https://seonbom.com/expo" },
       { name: "제60회 단종문화제 슬로건 공모전", host: "영월문화관광재단", due: "2026-12-17T23:59:00+09:00", dueText: "12/17(목) · 시각 미기재", prize: "총 200만 (대상 100만)", ai: "none", url: "https://www.ywcf.or.kr/cultural-events/242" },
       { name: "제주중앙여중 새 학교 이름 공모", host: "제주중앙여자중학교", due: "2026-12-18T18:00:00+09:00", dueText: "12/18(금) 18:00", prize: "총 105만 (6명)", ai: "none", url: "https://school.jje.go.kr/jag/na/ntt/selectNttInfo.do?mi=106988&nttSn=40785149" },
+      { name: "세종사이버대 전국민 AI 공모전 「AI 불씨」 — Track 1 AI 창작", host: "세종사이버대학교", due: "2026-12-20T23:59:00+09:00", dueText: "12/20(일) 24:00", prize: "트랙별 대상 200만 (최우수 100만)", ai: "yes", url: "https://www.sjcu.ac.kr/aispark/main/index.asp" },
+      { name: "1004섬 분재정원 새 이름 공모", host: "신안군", due: "2026-12-23T18:00:00+09:00", dueText: "12/23(수) 18:00", prize: "최우수 100만 상품권 (우수 50만)", ai: "none", url: "https://www.shinan.go.kr/home/www/openinfo/participation_07/participation_07_04/show/40385" },
+      { name: "제1회 기프트하다 슬로건 공모전", host: "기프트하다", due: "2026-12-31T23:59:00+09:00", dueText: "12/31(목) 23:59", prize: "대상 1명 5만", ai: "none", url: "https://gifthada.kr/" },
       { name: "국민추천제 첫 문장 홍보 문구 공모", host: "인사혁신처", due: "2026-12-31T23:59:00+09:00", dueText: "12/31(목) · 시각 미확인", prize: "최우수 2점 각 10만 상당", ai: "none", url: "https://modu.go.kr/front/epilogue/epilogueBbsViewPage.do?bbs_id=b90925b6921b4beab276cb8f93fa2466" },
       { name: "전세사기 ZERO 챌린지 수기 공모전", host: "KB국민은행·HUG", due: "2026-12-31T23:59:00+09:00", dueText: "12/31(목) 23:59", prize: "총 1,200만 (대상 300만)", ai: "ban", url: "https://www.sapiens.or.kr/zero/" }
     ];
     const AI_LABEL = {
       yes: { text: "AI 필수", cls: "b-ai-yes" },
+      ok: { text: "AI 활용 허용", cls: "b-ai-ok" },
       none: { text: "AI 조건 미기재", cls: "b-ai-none" },
       ban: { text: "AI 대필 금지", cls: "b-ai-ban" }
     };
