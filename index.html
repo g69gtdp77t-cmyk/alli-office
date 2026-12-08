@@ -290,7 +290,7 @@
     .exp { color: var(--red); }
     .ledger-form {
       display: grid;
-      grid-template-columns: 76px 1fr;
+      grid-template-columns: 92px 1fr;
       gap: 6px;
       margin-bottom: 10px;
     }
@@ -347,6 +347,167 @@
       cursor: pointer;
       padding: 2px 4px;
     }
+    /* 월간 달력형 가계부 */
+    .cal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .cal-title {
+      font-size: 16.5px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      text-align: center;
+      flex: 1;
+      font-variant-numeric: tabular-nums;
+    }
+    .cal-side {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .cal-nav {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1;
+      padding: 0;
+      cursor: pointer;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+    .cal-nav:active { background: var(--bg); }
+    .cal-today-btn {
+      font-size: 11px;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 5px 10px;
+      cursor: pointer;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+    .cal-week {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 3px;
+      margin-bottom: 4px;
+    }
+    .cal-week span {
+      text-align: center;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--muted);
+    }
+    .cal-week span.sun { color: #DC2626; }
+    .cal-week span.sat { color: #2563EB; }
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 3px;
+      margin-bottom: 12px;
+    }
+    .cal-cell {
+      min-height: 50px;
+      border: 1px solid transparent;
+      border-radius: 9px;
+      background: #FAF9F6;
+      padding: 3px 1px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 1px;
+      cursor: pointer;
+      font: inherit;
+      color: inherit;
+      overflow: hidden;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+    .cal-cell.empty {
+      background: transparent;
+      border-color: transparent;
+      cursor: default;
+    }
+    .cal-cell .d-num {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+      line-height: 1.25;
+      font-variant-numeric: tabular-nums;
+    }
+    .cal-cell.sun .d-num { color: #E26B6B; }
+    .cal-cell.sat .d-num { color: #5A85DA; }
+    .cal-cell.has-in { background: #F1F6FF; }
+    .cal-cell.has-out { background: #FFF5F5; }
+    .cal-cell.has-in.has-out { background: #FBF7FF; }
+    .cal-cell.today {
+      border-color: var(--lilac);
+      box-shadow: inset 0 0 0 1px var(--lilac);
+    }
+    .cal-cell.selected {
+      background: var(--lilac-soft);
+      border-color: var(--lilac);
+      box-shadow: inset 0 0 0 1px var(--lilac);
+    }
+    .cal-cell.selected .d-num { color: #4B32A8; font-weight: 800; }
+    .cal-amt {
+      font-size: 9px;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.04em;
+      font-variant-numeric: tabular-nums;
+      max-width: 100%;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+    .cal-amt.in { color: #2563EB; }
+    .cal-amt.out { color: #DC2626; }
+    @media (max-width: 400px) {
+      .cal-amt { font-size: 8.5px; }
+      .cal-cell { min-height: 46px; }
+    }
+    .day-panel {
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+      margin-bottom: 10px;
+    }
+    .day-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 2px;
+    }
+    .day-title {
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+    .day-sums {
+      font-size: 11.5px;
+      font-weight: 800;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+    .day-sums .inc { margin-right: 6px; }
+    .form-target {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+      margin: 0 0 6px 2px;
+    }
+    .form-target strong { color: var(--lilac); font-weight: 800; }
     .sec-note {
       font-size: 11.5px;
       color: var(--muted);
@@ -690,9 +851,18 @@
     </div>
 
     <div class="sec-head" style="margin-top:4px;">
-      <div class="sec-title">💰 간단 가계부 (이번 달)</div>
+      <div class="sec-title">💰 가계부 (월간 달력)</div>
+      <div class="sec-note">날짜 눌러서 기록</div>
     </div>
     <div class="card">
+      <div class="cal-head">
+        <button class="cal-nav" id="calPrev" type="button" aria-label="이전 달">‹</button>
+        <div class="cal-title" id="calTitle">2026년 12월</div>
+        <div class="cal-side">
+          <button class="cal-today-btn" id="calToday" type="button">오늘</button>
+          <button class="cal-nav" id="calNext" type="button" aria-label="다음 달">›</button>
+        </div>
+      </div>
       <div class="ledger-summary">
         <div class="ledger-box">
           <small>수입</small>
@@ -707,6 +877,18 @@
           <strong id="sumNet">0원</strong>
         </div>
       </div>
+      <div class="cal-week">
+        <span class="sun">일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span class="sat">토</span>
+      </div>
+      <div class="cal-grid" id="calGrid"></div>
+      <div class="day-panel">
+        <div class="day-head">
+          <div class="day-title" id="dayTitle">12월 8일 (화)</div>
+          <div class="day-sums" id="daySums"><span class="inc">+0원</span><span class="exp">-0원</span></div>
+        </div>
+        <ul class="ledger-list" id="ledgerList"></ul>
+      </div>
+      <div class="form-target">📌 <strong id="formDateLabel">12월 8일 (화)</strong>에 기록</div>
       <form class="ledger-form" id="ledgerForm">
         <select id="ledgerType">
           <option value="income">수입 (+)</option>
@@ -718,7 +900,6 @@
           <button class="btn btn-pri" type="submit">기록</button>
         </div>
       </form>
-      <ul class="ledger-list" id="ledgerList"></ul>
     </div>
 
     <div class="sec-head">
@@ -730,15 +911,15 @@
         <div class="rev-sum rev-sum-in">
           <span class="rev-tag tag-in">수입</span>
           <strong class="rev-amount inc" id="revIn">0원</strong>
-          <small>이번 달 · 가계부 기록</small>
+          <small><span class="rev-month-label">12월</span> · 가계부 기록</small>
         </div>
         <div class="rev-sum rev-sum-out">
           <span class="rev-tag tag-out">지출</span>
           <strong class="rev-amount exp" id="revOut">0원</strong>
-          <small>이번 달 · 가계부 기록</small>
+          <small><span class="rev-month-label">12월</span> · 가계부 기록</small>
         </div>
       </div>
-      <div class="rev-net">이번 달 남은 금액 <strong id="revNet">0원</strong></div>
+      <div class="rev-net"><span><span class="rev-month-label">12월</span> 남은 금액</span><strong id="revNet">0원</strong></div>
 
       <div class="rev-block rev-block-in">
         <div class="rev-block-head">
@@ -1072,11 +1253,11 @@
     // Ledger shortcuts from the revenue card (수입 / 지출)
     function focusLedger(type) {
       document.getElementById("ledgerType").value = type;
+      if (typeof goToday === "function") goToday(false);
       const title = document.getElementById("ledgerTitle");
       title.scrollIntoView({ behavior: "smooth", block: "center" });
       setTimeout(() => title.focus({ preventScroll: true }), 450);
-    }
-    document.getElementById("toLedgerBtn").addEventListener("click", () => focusLedger("income"));
+    }    document.getElementById("toLedgerBtn").addEventListener("click", () => focusLedger("income"));
     document.getElementById("toExpenseBtn").addEventListener("click", () => focusLedger("expense"));
 
     // Contest radar
@@ -1136,64 +1317,178 @@
     }
     renderContests();
 
-    // LocalStorage Ledger
-    let ledger = JSON.parse(localStorage.getItem("alli_ledger_v1") || "[]");
+    // LocalStorage Ledger — 월간 달력형 (키: alli_ledger_v1 유지)
+    const LEDGER_KEY = "alli_ledger_v1";
+    let ledger = [];
+    try {
+      const raw = JSON.parse(localStorage.getItem(LEDGER_KEY) || "[]");
+      ledger = Array.isArray(raw) ? raw.filter(x => x && typeof x === "object") : [];
+    } catch (e) {
+      ledger = [];
+    }
+
+    const WEEK_KO = ["일", "월", "화", "수", "목", "금", "토"];
+    const calGrid = document.getElementById("calGrid");
+    const calTitle = document.getElementById("calTitle");
+    const dayTitle = document.getElementById("dayTitle");
+    const daySums = document.getElementById("daySums");
+    const formDateLabel = document.getElementById("formDateLabel");
     const ledgerList = document.getElementById("ledgerList");
     const revIncomeList = document.getElementById("revIncomeList");
     const revExpenseList = document.getElementById("revExpenseList");
     const revExpenseEmpty = document.getElementById("revExpenseEmpty");
+
     function fmtWon(n) { return Number(n).toLocaleString("ko-KR") + "원"; }
     function pad2(n) { return String(n).padStart(2, "0"); }
-    function monthKey(d) {
-      const x = d || new Date();
-      return x.getFullYear() + "-" + pad2(x.getMonth() + 1);
-    }
+    function ymd(y, m, d) { return y + "-" + pad2(m + 1) + "-" + pad2(d); }
     function todayStr() {
       const d = new Date();
-      return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate());
+      return ymd(d.getFullYear(), d.getMonth(), d.getDate());
     }
-    function monthEntries() {
-      const ym = monthKey();
+    function isDateStr(s) {
+      return typeof s === "string" && /^\d{4}-\d{2}-\d{2}$/.test(s) && !isNaN(new Date(s + "T00:00:00").getTime());
+    }
+    // 날짜가 없는 기존 항목은 오늘 날짜로 안전하게 다룬다
+    function entryDate(item) { return isDateStr(item.date) ? item.date : todayStr(); }
+    function amountOf(item) {
+      const n = Number(item.amount);
+      return isFinite(n) && n > 0 ? n : 0;
+    }
+    function isIncome(item) { return item.type === "income"; }
+    function esc(s) {
+      return String(s == null ? "" : s).replace(/[&<>"']/g, c => (
+        { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]
+      ));
+    }
+    // 좁은 날짜 칸에 들어가는 짧은 금액 표기 (예: 182000 → "18.2만")
+    function compactWon(n) {
+      if (n >= 100000000) {
+        const v = n / 100000000;
+        return (v >= 100 ? Math.round(v) : Math.round(v * 10) / 10) + "억";
+      }
+      if (n >= 10000) {
+        const v = n / 10000;
+        return (v >= 100 ? Math.round(v) : Math.round(v * 10) / 10) + "만";
+      }
+      return n.toLocaleString("ko-KR");
+    }
+
+    const now0 = new Date();
+    let viewY = now0.getFullYear();
+    let viewM = now0.getMonth();
+    let selectedDate = todayStr();
+
+    function monthItems(y, m) {
+      const ym = y + "-" + pad2(m + 1);
       return ledger
         .map((item, idx) => ({ item, idx }))
-        .filter(({ item }) => (item.date || "").slice(0, 7) === ym)
-        .sort((a, b) => (b.item.date || "").localeCompare(a.item.date || "") || b.idx - a.idx);
+        .filter(({ item }) => entryDate(item).slice(0, 7) === ym);
     }
-    function renderLedger() {
+    function sumOf(items) {
       let inc = 0, exp = 0;
-      monthEntries().forEach(({ item }) => {
-        if (item.type === "income") inc += Number(item.amount) || 0;
-        else exp += Number(item.amount) || 0;
+      items.forEach(({ item }) => {
+        const a = amountOf(item);
+        if (isIncome(item)) inc += a; else exp += a;
       });
-      document.getElementById("sumIncome").textContent = fmtWon(inc);
-      document.getElementById("sumExpense").textContent = fmtWon(exp);
-      document.getElementById("sumNet").textContent = fmtWon(inc - exp);
-      if (ledger.length === 0) {
-        ledgerList.innerHTML = `<li style="color:var(--muted);justify-content:center;">아직 기록이 없어요. 위에서 바로 적어 보세요!</li>`;
-        return;
-      }
-      ledgerList.innerHTML = ledger.map((item, i) => `
-        <li>
-          <div class="ledger-meta">
-            <span>${item.title}</span>
-            <small>${item.date}</small>
-          </div>
-          <div class="ledger-right">
-            <strong class="${item.type === "income" ? "inc" : "exp"}">${item.type === "income" ? "+" : "-"}${fmtWon(item.amount)}</strong>
-            <button class="del-btn" data-idx="${i}" title="삭제">×</button>
-          </div>
-        </li>
-      `).join("");
+      return { inc, exp, net: inc - exp };
     }
-    // 수익 현황: 이번 달 수입/지출을 가계부와 실시간으로 맞춘다
-    function renderRevenue() {
-      const entries = monthEntries();
-      const incomes = entries.filter(({ item }) => item.type === "income");
-      const expenses = entries.filter(({ item }) => item.type !== "income");
-      const inc = incomes.reduce((s, { item }) => s + (Number(item.amount) || 0), 0);
-      const exp = expenses.reduce((s, { item }) => s + (Number(item.amount) || 0), 0);
+    function byDateDesc(a, b) {
+      return entryDate(b.item).localeCompare(entryDate(a.item)) || b.idx - a.idx;
+    }
+    function dayLabel(dateStr) {
+      const p = dateStr.split("-").map(Number);
+      const dow = new Date(p[0], p[1] - 1, p[2]).getDay();
+      return p[1] + "월 " + p[2] + "일 (" + WEEK_KO[dow] + ")";
+    }
+    function mdLabel(dateStr) {
+      const p = dateStr.split("-");
+      return Number(p[1]) + "/" + Number(p[2]);
+    }
 
-      document.getElementById("revMonthLabel").textContent = Number(monthKey().slice(5, 7)) + "월";
+    function renderCalendar() {
+      calTitle.textContent = viewY + "년 " + (viewM + 1) + "월";
+      const firstDow = new Date(viewY, viewM, 1).getDay();
+      const daysInMonth = new Date(viewY, viewM + 1, 0).getDate();
+      const items = monthItems(viewY, viewM);
+      const byDay = {};
+      items.forEach(({ item }) => {
+        const d = Number(entryDate(item).slice(8, 10));
+        if (!byDay[d]) byDay[d] = { inc: 0, exp: 0 };
+        const a = amountOf(item);
+        if (isIncome(item)) byDay[d].inc += a; else byDay[d].exp += a;
+      });
+      const today = todayStr();
+      let html = "";
+      for (let i = 0; i < firstDow; i++) html += '<div class="cal-cell empty"></div>';
+      for (let d = 1; d <= daysInMonth; d++) {
+        const ds = ymd(viewY, viewM, d);
+        const dow = new Date(viewY, viewM, d).getDay();
+        const sums = byDay[d];
+        const cls = ["cal-cell"];
+        if (dow === 0) cls.push("sun");
+        if (dow === 6) cls.push("sat");
+        if (sums && sums.inc > 0) cls.push("has-in");
+        if (sums && sums.exp > 0) cls.push("has-out");
+        if (ds === today) cls.push("today");
+        if (ds === selectedDate) cls.push("selected");
+        html += '<button type="button" class="' + cls.join(" ") + '" data-date="' + ds + '">' +
+          '<span class="d-num">' + d + '</span>' +
+          (sums && sums.inc > 0 ? '<span class="cal-amt in">+' + compactWon(sums.inc) + '</span>' : "") +
+          (sums && sums.exp > 0 ? '<span class="cal-amt out">-' + compactWon(sums.exp) + '</span>' : "") +
+          '</button>';
+      }
+      const tail = (7 - ((firstDow + daysInMonth) % 7)) % 7;
+      for (let i = 0; i < tail; i++) html += '<div class="cal-cell empty"></div>';
+      calGrid.innerHTML = html;
+
+      const monthSum = sumOf(items);
+      document.getElementById("sumIncome").textContent = fmtWon(monthSum.inc);
+      document.getElementById("sumExpense").textContent = fmtWon(monthSum.exp);
+      document.getElementById("sumNet").textContent = fmtWon(monthSum.net);
+    }
+
+    function renderDay() {
+      const items = ledger
+        .map((item, idx) => ({ item, idx }))
+        .filter(({ item }) => entryDate(item) === selectedDate)
+        .sort((a, b) => b.idx - a.idx);
+      const { inc, exp } = sumOf(items);
+      const label = dayLabel(selectedDate);
+      dayTitle.textContent = label;
+      const dayParts = [];
+      if (inc > 0) dayParts.push('<span class="inc">+' + fmtWon(inc) + '</span>');
+      if (exp > 0) dayParts.push('<span class="exp">-' + fmtWon(exp) + '</span>');
+      daySums.innerHTML = dayParts.join("");
+      formDateLabel.textContent = label;
+      ledgerList.innerHTML = items.length
+        ? items.map(({ item, idx }) =>
+          '<li>' +
+            '<div class="ledger-meta">' +
+              '<span>' + esc(item.title) + '</span>' +
+              '<small>' + (isIncome(item) ? "수입" : "지출") + '</small>' +
+            '</div>' +
+            '<div class="ledger-right">' +
+              '<strong class="' + (isIncome(item) ? "inc" : "exp") + '">' +
+                (isIncome(item) ? "+" : "-") + fmtWon(amountOf(item)) +
+              '</strong>' +
+              '<button class="del-btn" data-idx="' + idx + '" title="삭제" type="button">×</button>' +
+            '</div>' +
+          '</li>'
+        ).join("")
+        : '<li style="color:var(--muted);justify-content:center;">이 날 기록이 없어요 · 아래에서 바로 적어 보세요</li>';
+    }
+
+    // 수익 현황: 지금 보고 있는 달의 가계부와 실시간으로 맞춘다
+    function renderRevenue() {
+      const entries = monthItems(viewY, viewM).sort(byDateDesc);
+      const incomes = entries.filter(({ item }) => isIncome(item));
+      const expenses = entries.filter(({ item }) => !isIncome(item));
+      const inc = incomes.reduce((s, { item }) => s + amountOf(item), 0);
+      const exp = expenses.reduce((s, { item }) => s + amountOf(item), 0);
+      const monthLabel = (viewM + 1) + "월";
+
+      document.getElementById("revMonthLabel").textContent = monthLabel;
+      document.querySelectorAll(".rev-month-label").forEach(el => { el.textContent = monthLabel; });
       document.getElementById("revIn").textContent = fmtWon(inc);
       document.getElementById("revOut").textContent = fmtWon(exp);
       document.getElementById("revNet").textContent = fmtWon(inc - exp);
@@ -1201,43 +1496,86 @@
       document.getElementById("revOutTotal").textContent = fmtWon(exp);
 
       revIncomeList.innerHTML = incomes.length
-        ? incomes.map(({ item }) => `
-          <li>
-            <div class="rev-list-meta"><span>${item.title}</span><small>${item.date}</small></div>
-            <strong class="inc">+${fmtWon(item.amount)}</strong>
-          </li>`).join("")
-        : `<li class="rev-list-empty">가계부에 적은 수입이 아직 없어요</li>`;
+        ? incomes.map(({ item }) =>
+          '<li>' +
+            '<div class="rev-list-meta"><span>' + esc(item.title) + '</span><small>' + mdLabel(entryDate(item)) + '</small></div>' +
+            '<strong class="inc">+' + fmtWon(amountOf(item)) + '</strong>' +
+          '</li>').join("")
+        : '<li class="rev-list-empty">가계부에 적은 수입이 아직 없어요</li>';
 
-      revExpenseList.innerHTML = expenses.map(({ item }) => `
-        <li>
-          <div class="rev-list-meta"><span>${item.title}</span><small>${item.date}</small></div>
-          <strong class="exp">-${fmtWon(item.amount)}</strong>
-        </li>`).join("");
+      revExpenseList.innerHTML = expenses.map(({ item }) =>
+        '<li>' +
+          '<div class="rev-list-meta"><span>' + esc(item.title) + '</span><small>' + mdLabel(entryDate(item)) + '</small></div>' +
+          '<strong class="exp">-' + fmtWon(amountOf(item)) + '</strong>' +
+        '</li>').join("");
       revExpenseEmpty.style.display = expenses.length ? "none" : "block";
     }
-    function saveLedger() {
-      localStorage.setItem("alli_ledger_v1", JSON.stringify(ledger));
-      renderLedger();
+
+    function renderAll() {
+      renderCalendar();
+      renderDay();
       renderRevenue();
     }
+    function saveLedger() {
+      try {
+        localStorage.setItem(LEDGER_KEY, JSON.stringify(ledger));
+      } catch (e) { /* 저장 공간 부족 등은 화면 렌더에 영향 없게 */ }
+      renderAll();
+    }
+
+    function selectDate(ds) {
+      selectedDate = ds;
+      renderCalendar();
+      renderDay();
+    }
+    function shiftMonth(delta) {
+      const d = new Date(viewY, viewM + delta, 1);
+      viewY = d.getFullYear();
+      viewM = d.getMonth();
+      const cur = new Date();
+      selectedDate = (viewY === cur.getFullYear() && viewM === cur.getMonth())
+        ? todayStr()
+        : ymd(viewY, viewM, 1);
+      renderAll();
+    }
+    function goToday(scroll) {
+      const d = new Date();
+      viewY = d.getFullYear();
+      viewM = d.getMonth();
+      selectedDate = todayStr();
+      renderAll();
+      if (scroll !== false) {
+        document.querySelector("#calGrid").scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    }
+
+    document.getElementById("calPrev").addEventListener("click", () => shiftMonth(-1));
+    document.getElementById("calNext").addEventListener("click", () => shiftMonth(1));
+    document.getElementById("calToday").addEventListener("click", () => goToday(true));
+    calGrid.addEventListener("click", (e) => {
+      const cell = e.target.closest("[data-date]");
+      if (!cell) return;
+      selectDate(cell.dataset.date);
+    });
+
     document.getElementById("ledgerForm").addEventListener("submit", (e) => {
       e.preventDefault();
       const type = document.getElementById("ledgerType").value;
       const title = document.getElementById("ledgerTitle").value.trim();
       const amount = parseInt(document.getElementById("ledgerAmount").value, 10);
       if (!title || !amount || amount <= 0) return;
-      ledger.unshift({ type, title, amount, date: todayStr() });
+      ledger.unshift({ type, title, amount, date: selectedDate });
       document.getElementById("ledgerTitle").value = "";
       document.getElementById("ledgerAmount").value = "";
       saveLedger();
     });
     ledgerList.addEventListener("click", (e) => {
-      if (!e.target.classList.contains("del-btn")) return;
-      ledger.splice(Number(e.target.dataset.idx), 1);
+      const btn = e.target.closest(".del-btn");
+      if (!btn) return;
+      ledger.splice(Number(btn.dataset.idx), 1);
       saveLedger();
     });
-    renderLedger();
-    renderRevenue();
+    renderAll();
   </script>
 </body>
 </html>
