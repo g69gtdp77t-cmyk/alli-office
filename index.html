@@ -1299,7 +1299,7 @@
       });
       contestList.innerHTML = items.map(({ c, diff, past }) => {
         const dCls = past ? "d-grey" : diff <= 3 ? "d-red " : diff <= 7 ? "d-amber" : "d-lilac";
-        const dTxt = past ? "마감" : diff === 0 ? "오늘 마감" : `D-${diff}`;
+        const dTxt = past ? "마감" : c.dueText.indexOf("상시") === 0 ? "상시" : diff === 0 ? "오늘 마감" : `D-${diff}`;
         const ai = AI_LABEL[c.ai] || AI_LABEL.none;
         return `
           <a class="contest-item${past ? " past" : ""}" href="${c.url}" target="_blank" rel="noopener noreferrer">
