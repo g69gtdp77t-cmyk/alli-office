@@ -159,6 +159,7 @@
       padding: 8px 2px; border-bottom: 1px solid #F2F0EC; font-size: 13px;
     }
     .blog-list li:last-child { border-bottom: 0; }
+    .bl-left { display: flex; align-items: center; gap: 6px; }
     .bl-date { font-weight: 700; }
     .bl-new {
       font-size: 10px; font-weight: 800; color: var(--lilac); background: var(--lilac-soft);
@@ -262,11 +263,11 @@
 
       <div class="blog-sub">최근 글 반응</div>
       <ul class="blog-list">
-        <li><span class="bl-date">12/12</span><span class="bl-new">새 글</span><span class="bl-cmt on">댓글 1</span></li>
-        <li><span class="bl-date">12/09</span><span class="bl-cmt">댓글 0</span></li>
-        <li><span class="bl-date">12/07</span><span class="bl-cmt on">댓글 1</span></li>
-        <li><span class="bl-date">12/06</span><span class="bl-cmt on">댓글 1</span></li>
-        <li><span class="bl-date">12/04</span><span class="bl-cmt">댓글 0</span></li>
+        <li><span class="bl-left"><span class="bl-date">12/12</span><span class="bl-new">새 글</span></span><span class="bl-cmt on">댓글 1</span></li>
+        <li><span class="bl-left"><span class="bl-date">12/09</span></span><span class="bl-cmt">댓글 0</span></li>
+        <li><span class="bl-left"><span class="bl-date">12/07</span></span><span class="bl-cmt on">댓글 1</span></li>
+        <li><span class="bl-left"><span class="bl-date">12/06</span></span><span class="bl-cmt on">댓글 1</span></li>
+        <li><span class="bl-left"><span class="bl-date">12/04</span></span><span class="bl-cmt">댓글 0</span></li>
       </ul>
       <p class="note">글 조회수와 공감(♥) 수는 로그인해야 숫자가 보여서 여기엔 넣지 않았어요. 방문자 수는 공개 화면 기준이에요.</p>
     </div>
