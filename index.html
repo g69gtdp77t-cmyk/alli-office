@@ -19,9 +19,7 @@
       --green: #16A34A;
       --green-soft: #DCFCE7;
       --amber: #D97706;
-      --amber-soft: #FEF3C7;
       --red: #DC2626;
-      --red-soft: #FEE2E2;
       --border: #EAE6DF;
       --radius: 20px;
     }
@@ -33,826 +31,160 @@
       background: var(--bg);
       color: var(--text);
       line-height: 1.5;
+      -webkit-text-size-adjust: 100%;
     }
-    .wrap {
-      max-width: 480px;
-      margin: 0 auto;
-      padding: 16px 0 36px;
+    .wrap { max-width: 480px; margin: 0 auto; padding: 16px 0 40px; }
+
+    /* 헤더 */
+    .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .brand { display: flex; align-items: center; gap: 8px; font-size: 20px; font-weight: 800; letter-spacing: -0.02em; }
+    .dot { width: 24px; height: 24px; border-radius: 50%; border: 5px solid var(--lilac); background: #FFF; display: inline-block; }
+    .today-pill {
+      font-size: 12px; color: var(--muted); background: var(--card); border: 1px solid var(--border);
+      padding: 5px 10px; border-radius: 999px; font-weight: 700; white-space: nowrap;
     }
-    .topbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 14px;
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 20px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-    }
-    .dot {
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      border: 5px solid var(--lilac);
-      display: inline-block;
-      background: #FFF;
-    }
-    .updated {
-      font-size: 12px;
-      color: var(--muted);
-      background: var(--card);
-      border: 1px solid var(--border);
-      padding: 5px 10px;
-      border-radius: 999px;
-      font-weight: 600;
-    }
+
     .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px;
-      margin-bottom: 14px;
-      box-shadow: 0 4px 16px rgba(30, 29, 36, 0.04);
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 16px; margin-bottom: 14px; box-shadow: 0 4px 16px rgba(30, 29, 36, 0.04);
     }
-    .hero {
-      padding: 14px;
+
+    /* 알리 인사 */
+    .hero { padding: 0; overflow: hidden; }
+    .hero-img { width: 100%; display: block; aspect-ratio: 16 / 9; object-fit: cover; object-position: center 40%; }
+    .hello { margin: 0; padding: 13px 16px 15px; font-size: 14px; font-weight: 600; color: #362670; background: var(--lilac-soft); }
+
+    /* 섹션 헤더 */
+    .sec-head { display: flex; justify-content: space-between; align-items: center; margin: 18px 2px 10px; }
+    .sec-title { margin: 0; font-size: 16px; font-weight: 800; }
+    .sec-note { font-size: 12px; color: var(--muted); font-weight: 600; }
+    .mini-btn {
+      font: inherit; font-size: 12px; font-weight: 700; color: var(--muted); background: transparent;
+      border: 1px solid var(--border); border-radius: 999px; padding: 4px 11px; cursor: pointer;
     }
-    .speech {
-      background: var(--lilac-soft);
-      color: #362670;
-      padding: 12px 14px;
-      border-radius: 14px;
-      font-size: 14px;
-      font-weight: 600;
-      margin-bottom: 12px;
-      position: relative;
+    .mini-btn:active { background: #F2F0EC; }
+
+    /* 가계부 */
+    .cal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+    .cal-nav {
+      width: 32px; height: 32px; border-radius: 10px; border: 1px solid var(--border); background: #FFF;
+      color: var(--muted); font-size: 18px; line-height: 1; cursor: pointer;
     }
-    .hero-img {
-      width: 100%;
-      border-radius: 16px;
-      display: block;
-      aspect-ratio: 1 / 1;
-      object-fit: cover;
+    .cal-nav:active { background: #F2F0EC; }
+    .cal-side { display: flex; align-items: center; gap: 6px; }
+    .cal-today-btn {
+      font: inherit; font-size: 12px; font-weight: 700; color: var(--lilac); background: var(--lilac-soft);
+      border: 0; border-radius: 999px; padding: 6px 11px; cursor: pointer;
     }
-    .grid-4 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 14px;
+    .cal-title { font-size: 16px; font-weight: 800; letter-spacing: -0.02em; }
+
+    .ledger-summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
+    .ledger-box { background: #FAF9F6; border: 1px solid var(--border); border-radius: 12px; padding: 9px 10px; text-align: center; }
+    .ledger-box small { display: block; font-size: 11px; color: var(--muted); font-weight: 600; margin-bottom: 2px; }
+    .ledger-box strong { font-size: 14px; font-weight: 800; letter-spacing: -0.02em; }
+    .inc { color: var(--green); }
+    .exp { color: var(--red); }
+
+    .cal-week { display: grid; grid-template-columns: repeat(7, 1fr); margin-bottom: 4px; }
+    .cal-week span { text-align: center; font-size: 11px; font-weight: 700; color: var(--muted); padding: 2px 0; }
+    .cal-week .sun { color: #E05B5B; }
+    .cal-week .sat { color: #5B7BE0; }
+
+    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; }
+    .cal-cell {
+      font: inherit; position: relative; min-height: 50px; padding: 4px 2px 3px; border-radius: 10px;
+      border: 1px solid transparent; background: #FAF9F6; color: var(--text);
+      display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
+      gap: 1px; cursor: pointer; overflow: hidden;
     }
-    .stat {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 12px;
+    .cal-cell.empty { background: transparent; border-color: transparent; cursor: default; }
+    .cal-cell .d-num { font-size: 12.5px; font-weight: 700; }
+    .cal-cell.sun .d-num { color: #E05B5B; }
+    .cal-cell.sat .d-num { color: #5B7BE0; }
+    .cal-cell.today { border-color: var(--lilac); background: var(--lilac-soft); }
+    .cal-cell.selected { border-color: var(--lilac); box-shadow: 0 0 0 2px rgba(139, 111, 240, .18) inset; }
+    .cal-amt { font-size: 9.5px; font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; }
+    .cal-amt.in { color: var(--green); }
+    .cal-amt.out { color: var(--red); }
+
+    .day-panel { margin-top: 14px; border-top: 1px dashed var(--border); padding-top: 12px; }
+    .day-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; gap: 8px; }
+    .day-title { font-size: 14px; font-weight: 800; }
+    .day-sums { font-size: 12px; font-weight: 700; display: flex; gap: 8px; }
+    .ledger-list { list-style: none; margin: 0 0 12px; padding: 0; }
+    .ledger-list li {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      padding: 9px 2px; border-bottom: 1px solid #F2F0EC; font-size: 13px;
     }
-    .stat-label {
-      font-size: 12px;
-      color: var(--muted);
-      font-weight: 600;
-      margin-bottom: 4px;
+    .ledger-list li:last-child { border-bottom: 0; }
+    .ledger-meta { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+    .ledger-meta span { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .ledger-meta small { color: var(--muted); font-size: 11px; }
+    .ledger-right { display: flex; align-items: center; gap: 6px; flex: none; }
+    .ledger-right strong { font-size: 13px; font-weight: 800; }
+    .del-btn {
+      border: 0; background: transparent; color: #C9C4D2; font-size: 16px; line-height: 1;
+      cursor: pointer; padding: 2px 4px; border-radius: 6px;
     }
-    .stat-val {
-      font-size: 16px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
+    .del-btn:active { background: #F2F0EC; }
+
+    .form-target { font-size: 12px; color: var(--muted); margin-bottom: 8px; }
+    .form-target strong { color: var(--text); }
+    .ledger-form { display: grid; gap: 8px; }
+    .ledger-form select, .ledger-form input {
+      font: inherit; font-size: 14px; padding: 10px 12px; border: 1px solid var(--border);
+      border-radius: 12px; background: #FFF; color: var(--text); width: 100%;
     }
-    .stat-sub {
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 2px;
-      word-break: keep-all;
-    }
-    .warn { color: var(--red); font-weight: 700; }
-    .sec-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin: 18px 2px 10px;
-    }
-    .sec-title {
-      font-size: 16px;
-      font-weight: 800;
-    }
-    .tabs {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      padding-bottom: 4px;
-      margin-bottom: 10px;
-    }
-    .tab {
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--muted);
-      font-size: 13px;
-      font-weight: 600;
-      padding: 6px 12px;
-      border-radius: 999px;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-    .tab.active {
-      background: var(--lilac);
-      color: #FFF;
-      border-color: var(--lilac);
-    }
-    .task-item {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 14px;
-      margin-bottom: 10px;
-    }
-    .task-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 8px;
-      margin-bottom: 6px;
-    }
-    .task-title {
-      font-size: 15px;
-      font-weight: 700;
-    }
-    .badge {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
-    .b-active { background: var(--amber-soft); color: var(--amber); }
-    .b-wait { background: var(--lilac-soft); color: var(--lilac); }
-    .b-done { background: var(--green-soft); color: var(--green); }
-    .task-desc {
-      font-size: 13px;
-      color: var(--muted);
-      margin: 0;
-    }
-    .task-next {
-      margin-top: 8px;
-      font-size: 12.5px;
-      background: #FAF9F6;
-      border-radius: 10px;
-      padding: 8px 10px;
-      color: var(--text);
-    }
-    .two-col {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-    .timer-box {
-      text-align: center;
-    }
-    .timer-num {
-      font-size: 28px;
-      font-weight: 800;
-      font-variant-numeric: tabular-nums;
-      margin: 6px 0 10px;
-      letter-spacing: -0.02em;
-    }
-    .btn-row {
-      display: flex;
-      gap: 6px;
-      justify-content: center;
-    }
+    .ledger-form select:focus, .ledger-form input:focus { outline: 2px solid var(--lilac-soft); border-color: var(--lilac); }
+    .ledger-row2 { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
     .btn {
-      border: none;
-      border-radius: 10px;
-      padding: 7px 12px;
-      font-size: 12.5px;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
+      font: inherit; font-size: 14px; font-weight: 800; padding: 10px 18px; border-radius: 12px;
+      border: 0; cursor: pointer; white-space: nowrap;
     }
     .btn-pri { background: var(--lilac); color: #FFF; }
-    .btn-sub { background: var(--bg); color: var(--text); border: 1px solid var(--border); }
-    .memo-list {
-      list-style: none;
-      padding: 0;
-      margin: 8px 0 0;
-    }
-    .memo-list li {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 13px;
-      padding: 5px 0;
-      border-bottom: 1px solid #F3F0EA;
-    }
-    .memo-list li:last-child { border-bottom: none; }
-    .memo-list li.checked span {
-      text-decoration: line-through;
-      color: var(--muted);
-    }
-    .memo-add {
-      display: flex;
-      gap: 6px;
-      margin-top: 8px;
-    }
-    .memo-add input {
-      flex: 1;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 7px 10px;
-      font-size: 13px;
-      outline: none;
-    }
-    .ledger-summary {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-    .ledger-box {
-      background: #FAF9F6;
-      border-radius: 12px;
-      padding: 10px 8px;
-      text-align: center;
-    }
-    .ledger-box small {
-      display: block;
-      font-size: 11px;
-      color: var(--muted);
-      margin-bottom: 2px;
-    }
-    .ledger-box strong {
-      font-size: 13.5px;
-      font-weight: 800;
-    }
-    .inc { color: #2563EB; }
-    .exp { color: var(--red); }
-    .ledger-form {
-      display: grid;
-      grid-template-columns: 92px 1fr;
-      gap: 6px;
-      margin-bottom: 10px;
-    }
-    .ledger-form select, .ledger-form input {
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 8px 10px;
-      font-size: 13px;
-      background: #FFF;
-      outline: none;
-    }
-    .ledger-row2 {
-      grid-column: 1 / -1;
-      display: flex;
-      gap: 6px;
-    }
-    .ledger-row2 input { flex: 1; min-width: 0; }
-    .ledger-list {
-      list-style: none;
-      padding: 0;
-      margin: 0;
-      max-height: 220px;
-      overflow-y: auto;
-    }
-    .ledger-list li {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 8px 2px;
-      border-bottom: 1px solid #F3F0EA;
-      font-size: 13px;
-      gap: 8px;
-    }
-    .ledger-list li:last-child { border-bottom: none; }
-    .ledger-meta {
-      display: flex;
-      flex-direction: column;
-    }
-    .ledger-meta small {
-      font-size: 11px;
-      color: var(--muted);
-    }
-    .ledger-right {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      white-space: nowrap;
-    }
-    .del-btn {
-      border: none;
-      background: none;
-      color: var(--muted);
-      font-size: 14px;
-      cursor: pointer;
-      padding: 2px 4px;
-    }
-    /* 월간 달력형 가계부 */
-    .cal-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-    .cal-title {
-      font-size: 16.5px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      text-align: center;
-      flex: 1;
-      font-variant-numeric: tabular-nums;
-    }
-    .cal-side {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .cal-nav {
-      width: 32px;
-      height: 32px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--text);
-      font-size: 17px;
-      font-weight: 700;
-      line-height: 1;
-      padding: 0;
-      cursor: pointer;
-      -webkit-appearance: none;
-      appearance: none;
-    }
-    .cal-nav:active { background: var(--bg); }
-    .cal-today-btn {
-      font-size: 11px;
-      font-weight: 700;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--muted);
-      border-radius: 999px;
-      padding: 5px 10px;
-      cursor: pointer;
-      -webkit-appearance: none;
-      appearance: none;
-    }
-    .cal-week {
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      gap: 3px;
-      margin-bottom: 4px;
-    }
-    .cal-week span {
-      text-align: center;
-      font-size: 11px;
-      font-weight: 800;
-      color: var(--muted);
-    }
-    .cal-week span.sun { color: #DC2626; }
-    .cal-week span.sat { color: #2563EB; }
-    .cal-grid {
-      display: grid;
-      grid-template-columns: repeat(7, minmax(0, 1fr));
-      gap: 3px;
-      margin-bottom: 12px;
-    }
-    .cal-cell {
-      min-height: 50px;
-      border: 1px solid transparent;
-      border-radius: 9px;
-      background: #FAF9F6;
-      padding: 3px 1px 4px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: flex-start;
-      gap: 1px;
-      cursor: pointer;
-      font: inherit;
-      color: inherit;
-      overflow: hidden;
-      -webkit-appearance: none;
-      appearance: none;
-    }
-    .cal-cell.empty {
-      background: transparent;
-      border-color: transparent;
-      cursor: default;
-    }
-    .cal-cell .d-num {
-      font-size: 11.5px;
-      font-weight: 700;
-      color: var(--muted);
-      line-height: 1.25;
-      font-variant-numeric: tabular-nums;
-    }
-    .cal-cell.sun .d-num { color: #E26B6B; }
-    .cal-cell.sat .d-num { color: #5A85DA; }
-    .cal-cell.has-in { background: #F1F6FF; }
-    .cal-cell.has-out { background: #FFF5F5; }
-    .cal-cell.has-in.has-out { background: #FBF7FF; }
-    .cal-cell.today {
-      border-color: var(--lilac);
-      box-shadow: inset 0 0 0 1px var(--lilac);
-    }
-    .cal-cell.selected {
-      background: var(--lilac-soft);
-      border-color: var(--lilac);
-      box-shadow: inset 0 0 0 1px var(--lilac);
-    }
-    .cal-cell.selected .d-num { color: #4B32A8; font-weight: 800; }
-    .cal-amt {
-      font-size: 9px;
-      font-weight: 700;
-      line-height: 1.2;
-      letter-spacing: -0.04em;
-      font-variant-numeric: tabular-nums;
-      max-width: 100%;
-      white-space: nowrap;
-      overflow: hidden;
-    }
-    .cal-amt.in { color: #2563EB; }
-    .cal-amt.out { color: #DC2626; }
-    @media (max-width: 400px) {
-      .cal-amt { font-size: 8.5px; }
-      .cal-cell { min-height: 46px; }
-    }
-    .day-panel {
-      border-top: 1px solid var(--border);
-      padding-top: 12px;
-      margin-bottom: 10px;
-    }
-    .day-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 8px;
-      margin-bottom: 2px;
-    }
-    .day-title {
-      font-size: 14px;
-      font-weight: 800;
-      letter-spacing: -0.01em;
-    }
-    .day-sums {
-      font-size: 11.5px;
-      font-weight: 800;
-      white-space: nowrap;
-      font-variant-numeric: tabular-nums;
-    }
-    .day-sums .inc { margin-right: 6px; }
-    .form-target {
-      font-size: 11.5px;
-      font-weight: 700;
-      color: var(--muted);
-      margin: 0 0 6px 2px;
-    }
-    .form-target strong { color: var(--lilac); font-weight: 800; }
-    .sec-note {
-      font-size: 11.5px;
-      color: var(--muted);
-      font-weight: 600;
-      background: var(--card);
-      border: 1px solid var(--border);
-      padding: 3px 9px;
-      border-radius: 999px;
-    }
-    .contest-item {
-      display: block;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 12px 14px;
-      margin-bottom: 9px;
-      text-decoration: none;
-      color: inherit;
-      box-shadow: 0 2px 8px rgba(30, 29, 36, 0.03);
-    }
-    .contest-item:active { opacity: 0.85; }
-    .contest-item.past { opacity: 0.55; }
-    .contest-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 8px;
-    }
-    .contest-title {
-      font-size: 14.5px;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-      line-height: 1.35;
-    }
-    .contest-title .host {
-      display: block;
-      font-size: 11.5px;
-      font-weight: 600;
-      color: var(--muted);
-      margin-top: 1px;
-    }
-    .dday {
-      font-size: 11.5px;
-      font-weight: 800;
-      padding: 3px 8px;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
-    .d-red { background: var(--red-soft); color: var(--red); }
-    .d-amber { background: var(--amber-soft); color: var(--amber); }
-    .d-lilac { background: var(--lilac-soft); color: var(--lilac); }
-    .d-grey { background: #F1F0EE; color: var(--muted); }
-    .contest-meta {
-      font-size: 12.5px;
-      color: var(--muted);
-      margin-top: 5px;
-    }
-    .contest-meta strong { color: var(--text); font-weight: 700; }
-    .contest-badges {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      margin-top: 8px;
-      flex-wrap: wrap;
-    }
-    .b-ai-yes { background: var(--green-soft); color: var(--green); }
-    .b-ai-ok { background: var(--lilac-soft); color: var(--lilac); }
-    .b-ai-none { background: #F1F0EE; color: var(--muted); }
-    .b-ai-ban { background: var(--red-soft); color: var(--red); }
-    .contest-open {
-      margin-left: auto;
-      font-size: 11.5px;
-      font-weight: 700;
-      color: var(--lilac);
-      white-space: nowrap;
-    }
-    .contest-foot {
-      font-size: 11.5px;
-      color: var(--muted);
-      margin: 2px 2px 0;
-      line-height: 1.45;
-    }
-    .rev-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 4px;
-    }
-    .rev-summary {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-    .rev-sum {
-      border-radius: 14px;
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-    }
-    .rev-sum-in { background: #EFF5FF; border: 1px solid #D8E6FF; }
-    .rev-sum-out { background: #FFF4F4; border: 1px solid #FAD8D8; }
-    .rev-tag {
-      align-self: flex-start;
-      font-size: 11px;
-      font-weight: 800;
-      padding: 2px 8px;
-      border-radius: 999px;
-      letter-spacing: -0.01em;
-    }
-    .tag-in { background: #DBEAFE; color: #1D4ED8; }
-    .tag-out { background: var(--red-soft); color: var(--red); }
-    .rev-amount {
-      font-size: 18px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      font-variant-numeric: tabular-nums;
-      line-height: 1.25;
-    }
-    .rev-sum small {
-      font-size: 11px;
-      color: var(--muted);
-      font-weight: 600;
-    }
-    .rev-net {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 12px;
-      color: var(--muted);
-      font-weight: 600;
-      background: #FAF9F6;
-      border-radius: 10px;
-      padding: 7px 10px;
-      margin: 10px 0 2px;
-    }
-    .rev-net strong {
-      color: var(--text);
-      font-size: 13px;
-      font-weight: 800;
-      font-variant-numeric: tabular-nums;
-    }
-    .rev-block {
-      border-radius: 16px;
-      padding: 12px;
-      margin-top: 12px;
-    }
-    .rev-block-in {
-      background: #FBFDFF;
-      border: 1px solid #E1ECFF;
-      border-left: 3px solid #3B82F6;
-    }
-    .rev-block-out {
-      background: #FFFCFC;
-      border: 1px solid #FBE3E3;
-      border-left: 3px solid var(--red);
-    }
-    .rev-block-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-    .rev-block-head .btn {
-      padding: 4px 9px;
-      font-size: 11px;
-    }
-    .rev-block-sum {
-      font-size: 12px;
-      color: var(--muted);
-      font-weight: 600;
-    }
-    .rev-block-sum strong {
-      font-size: 13.5px;
-      font-weight: 800;
-      font-variant-numeric: tabular-nums;
-    }
-    .rev-subhead {
-      font-size: 12px;
-      font-weight: 800;
-      color: var(--muted);
-      margin: 14px 2px 2px;
-    }
-    .rev-list {
-      list-style: none;
-      padding: 0;
-      margin: 4px 0 0;
-    }
-    .rev-list li {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      padding: 7px 2px;
-      border-bottom: 1px solid #F3F0EA;
-      font-size: 13px;
-    }
-    .rev-list li:last-child { border-bottom: none; }
-    .rev-list-meta {
-      display: flex;
-      flex-direction: column;
-      min-width: 0;
-    }
-    .rev-list-meta span { word-break: keep-all; }
-    .rev-list-meta small { font-size: 11px; color: var(--muted); }
-    .rev-list strong {
-      font-weight: 800;
-      font-variant-numeric: tabular-nums;
-      white-space: nowrap;
-    }
-    .rev-list .rev-list-empty {
-      color: var(--muted);
-      font-size: 12px;
-      justify-content: center;
-      padding: 10px 0;
-      border-bottom: none;
-    }
-    .rev-empty {
-      font-size: 12px;
-      color: var(--muted);
-      background: #FAF9F6;
-      border-radius: 10px;
-      padding: 10px;
-      line-height: 1.45;
-      margin-top: 8px;
-    }
-    .btn-in { background: #2563EB; color: #FFF; }
-    .btn-out { background: var(--red); color: #FFF; }
-    .rev-head .btn {
-      padding: 5px 10px;
-      font-size: 11.5px;
-    }
-    .delivery-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 9px 2px;
-      border-bottom: 1px solid #F3F0EA;
-      font-size: 13px;
-      color: var(--muted);
-    }
-    .delivery-row strong {
-      color: var(--text);
-      font-weight: 800;
-      font-size: 14px;
-      font-variant-numeric: tabular-nums;
-    }
-    .rev-sub {
-      font-size: 11.5px;
-      color: var(--muted);
-      margin-top: 8px;
-      line-height: 1.45;
-    }
-    .rev-divider {
-      height: 1px;
-      background: var(--border);
-      margin: 12px 0 10px;
-    }
-    .rev-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 0;
-      border-bottom: 1px solid #F3F0EA;
-    }
-    .rev-item:last-child {
-      border-bottom: none;
-      padding-bottom: 0;
-    }
-    .rev-left {
-      display: flex;
-      flex-direction: column;
-      min-width: 0;
-    }
-    .rev-name {
-      font-size: 13.5px;
-      font-weight: 700;
-    }
-    .rev-left small {
-      font-size: 11.5px;
-      color: var(--muted);
-      margin-top: 1px;
-      word-break: keep-all;
-    }
-    .app-count {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-    .app-count-box {
-      background: #FAF9F6;
-      border-radius: 12px;
-      padding: 9px 6px;
-      text-align: center;
-    }
-    .app-count-box small {
-      display: block;
-      font-size: 11px;
-      color: var(--muted);
-      font-weight: 600;
-      margin-bottom: 2px;
-    }
-    .app-count-box strong {
-      font-size: 17px;
-      font-weight: 800;
-      font-variant-numeric: tabular-nums;
-    }
-    .app-count-box strong.miss { color: #9A96A6; }
-    .app-item {
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 11px 12px;
-      margin-bottom: 8px;
-    }
-    .app-item:last-child { margin-bottom: 0; }
-    .app-item .task-desc { margin-top: 2px; }
-    .b-miss { background: #F1F0EE; color: #6E6B7B; }
-    .app-foot {
-      font-size: 11.5px;
-      color: var(--muted);
-      margin-top: 10px;
-      line-height: 1.45;
-    }
-    .footer {
-      text-align: center;
-      font-size: 11.5px;
-      color: var(--muted);
-      margin-top: 18px;
-    }
-    .footer a { color: var(--muted); }
+    .btn-pri:active { background: #7A5EE0; }
+
+    /* 블로그 */
+    .stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
+    .stat { background: #FAF9F6; border: 1px solid var(--border); border-radius: 14px; padding: 11px 10px; text-align: center; }
+    .stat-label { font-size: 11px; color: var(--muted); font-weight: 700; margin-bottom: 3px; }
+    .stat-val { font-size: 18px; font-weight: 800; letter-spacing: -0.03em; }
+    .stat-val em { font-style: normal; font-size: 11px; font-weight: 700; color: var(--muted); margin-left: 1px; }
+    .stat-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+    .blog-sub { font-size: 12px; font-weight: 800; color: var(--muted); margin: 2px 0 6px; }
+    .blog-list { list-style: none; margin: 0; padding: 0; }
+    .blog-list li {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 8px 2px; border-bottom: 1px solid #F2F0EC; font-size: 13px;
+    }
+    .blog-list li:last-child { border-bottom: 0; }
+    .bl-date { font-weight: 700; }
+    .bl-new {
+      font-size: 10px; font-weight: 800; color: var(--lilac); background: var(--lilac-soft);
+      border-radius: 999px; padding: 2px 7px;
+    }
+    .bl-cmt { font-size: 12px; color: var(--muted); font-weight: 700; }
+    .bl-cmt.on { color: var(--text); }
+    .note { margin: 10px 0 0; font-size: 11.5px; color: var(--muted); line-height: 1.45; }
   </style>
 </head>
 <body>
   <div class="wrap">
     <div class="topbar">
       <div class="brand"><span class="dot"></span>알리의 비서실</div>
-      <div class="updated">2026. 12. 14 (월)</div>
+      <div class="today-pill">2026. 12. 15 (화)</div>
     </div>
 
-    <div class="sec-head" style="margin-top:4px;">
-      <div class="sec-title">💰 가계부 (월간 달력)</div>
-      <div class="sec-note">날짜 눌러서 기록</div>
+    <section class="card hero">
+      <img class="hero-img" src="alli-office.jpg" alt="알리의 방" />
+      <p class="hello">가계부랑 블로그만 남기고 싹 정리했어요. 오늘 하루도 힘내요!</p>
+    </section>
+
+    <!-- 가계부 -->
+    <div class="sec-head">
+      <h2 class="sec-title">📅 가계부</h2>
+      <button class="mini-btn" id="ledgerReset" type="button">초기화</button>
     </div>
     <div class="card">
       <div class="cal-head">
@@ -863,6 +195,7 @@
           <button class="cal-nav" id="calNext" type="button" aria-label="다음 달">›</button>
         </div>
       </div>
+
       <div class="ledger-summary">
         <div class="ledger-box">
           <small>수입</small>
@@ -877,18 +210,21 @@
           <strong id="sumNet">0원</strong>
         </div>
       </div>
+
       <div class="cal-week">
         <span class="sun">일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span class="sat">토</span>
       </div>
       <div class="cal-grid" id="calGrid"></div>
+
       <div class="day-panel">
         <div class="day-head">
-          <div class="day-title" id="dayTitle">12월 8일 (화)</div>
-          <div class="day-sums" id="daySums"><span class="inc">+0원</span><span class="exp">-0원</span></div>
+          <div class="day-title" id="dayTitle">12월 15일 (화)</div>
+          <div class="day-sums" id="daySums"></div>
         </div>
         <ul class="ledger-list" id="ledgerList"></ul>
       </div>
-      <div class="form-target">📌 <strong id="formDateLabel">12월 8일 (화)</strong>에 기록</div>
+
+      <div class="form-target">📌 <strong id="formDateLabel">12월 15일 (화)</strong>에 기록</div>
       <form class="ledger-form" id="ledgerForm">
         <select id="ledgerType">
           <option value="income">수입 (+)</option>
@@ -902,424 +238,46 @@
       </form>
     </div>
 
+    <!-- 블로그 -->
     <div class="sec-head">
-      <div class="sec-title">💵 수익 현황</div>
-      <div class="sec-note"><span id="revMonthLabel">12월</span> · 가계부 연동</div>
+      <h2 class="sec-title">📝 블로그</h2>
+      <div class="sec-note">공개 화면 기준</div>
     </div>
     <div class="card">
-      <div class="rev-summary">
-        <div class="rev-sum rev-sum-in">
-          <span class="rev-tag tag-in">수입</span>
-          <strong class="rev-amount inc" id="revIn">0원</strong>
-          <small><span class="rev-month-label">12월</span> · 가계부 기록</small>
+      <div class="stat-grid">
+        <div class="stat">
+          <div class="stat-label">공개 글</div>
+          <div class="stat-val">34<em>개</em></div>
         </div>
-        <div class="rev-sum rev-sum-out">
-          <span class="rev-tag tag-out">지출</span>
-          <strong class="rev-amount exp" id="revOut">0원</strong>
-          <small><span class="rev-month-label">12월</span> · 가계부 기록</small>
+        <div class="stat">
+          <div class="stat-label">이웃</div>
+          <div class="stat-val">74<em>명</em></div>
         </div>
-      </div>
-      <div class="rev-net"><span><span class="rev-month-label">12월</span> 남은 금액</span><strong id="revNet">0원</strong></div>
-
-      <div class="rev-block rev-block-in">
-        <div class="rev-block-head">
-          <span class="rev-tag tag-in">수입</span>
-          <span class="rev-block-sum">가계부 합계 <strong class="inc" id="revInTotal">0원</strong></span>
-        </div>
-
-        <div class="rev-head" style="margin-top:12px;">
-          <span class="stat-label" style="margin:0;">🛵 배달 정산 (최근)</span>
-          <button class="btn btn-in" id="toLedgerBtn" type="button">가계부에 기록</button>
-        </div>
-        <div class="delivery-row"><span>최근 정산 · 68건</span><strong class="inc">306,350원</strong></div>
-        <div class="delivery-row"><span>그 전 정산 · 43건</span><strong class="inc">167,590원</strong></div>
-        <div class="rev-sub">정산금을 가계부에 수입으로 적으면 위 수입 합계에 바로 더해져요.</div>
-
-        <div class="rev-subhead">📈 부업 · 제휴 (수입원)</div>
-        <div class="rev-item">
-          <div class="rev-left">
-            <span class="rev-name">네이버 쇼핑 커넥트</span>
-            <small>블로그 연동 중 · 방수 우비·열선그립 등</small>
-          </div>
-          <span class="badge b-wait">연동 중</span>
-        </div>
-        <div class="rev-item">
-          <div class="rev-left">
-            <span class="rev-name">쿠팡 파트너스</span>
-            <small>12월 누적 · 매일 22:00 자동 확인</small>
-          </div>
-          <span class="badge b-ai-none">₩0</span>
-        </div>
-        <div class="rev-item">
-          <div class="rev-left">
-            <span class="rev-name">레뷰 체험단</span>
-            <small>1~3차 17건 전부 미선정 · 신규 후보 선택 대기</small>
-          </div>
-          <span class="badge b-wait">후보 대기</span>
-        </div>
-        <div class="rev-item">
-          <div class="rev-left">
-            <span class="rev-name">네이버 애드포스트</span>
-            <small>12/10 재검수 보류 · 정산 계좌는 정상 등록 완료</small>
-          </div>
-          <span class="badge b-miss">보류</span>
-        </div>
-        <div class="rev-item">
-          <div class="rev-left">
-            <span class="rev-name">쿠팡체험단</span>
-            <small>초대 대기 중 · 리뷰 123건</small>
-          </div>
-          <span class="badge b-wait">대기</span>
-        </div>
-
-        <div class="rev-subhead">📒 가계부에 적은 수입</div>
-        <ul class="rev-list" id="revIncomeList"></ul>
-      </div>
-
-      <div class="rev-block rev-block-out">
-        <div class="rev-block-head">
-          <span class="rev-tag tag-out">지출</span>
-          <span style="display:flex;align-items:center;gap:8px;">
-            <span class="rev-block-sum">지출 합계 <strong class="exp" id="revOutTotal">0원</strong></span>
-            <button class="btn btn-out" id="toExpenseBtn" type="button">지출 기록</button>
-          </span>
-        </div>
-        <ul class="rev-list" id="revExpenseList"></ul>
-        <div class="rev-empty" id="revExpenseEmpty">기록된 지출 없음 · 위 가계부에서 지출을 적으면 여기에 바로 반영돼요</div>
-      </div>
-    </div>
-
-    <div class="sec-head">
-      <div class="sec-title">📋 신청·발표 현황</div>
-      <div class="sec-note">됐나 안 됐나</div>
-    </div>
-    <div class="card">
-      <div class="app-count">
-        <div class="app-count-box">
-          <small>선정</small>
-          <strong style="color:var(--green)">0</strong>
-        </div>
-        <div class="app-count-box">
-          <small>발표 대기</small>
-          <strong style="color:var(--amber)">0</strong>
-        </div>
-        <div class="app-count-box">
-          <small>미선정</small>
-          <strong class="miss">17</strong>
+        <div class="stat">
+          <div class="stat-label">전체 방문자</div>
+          <div class="stat-val">1,127</div>
+          <div class="stat-sub">오늘 0명</div>
         </div>
       </div>
 
-      <div class="app-item">
-        <div class="task-top">
-          <div class="task-title">레뷰 체험단 1차 · 3건</div>
-          <span class="badge b-miss">미선정</span>
-        </div>
-        <p class="task-desc">12/4 발표 · 베테랑 칼국수, 주파집 멀티탭, 보타랩 바디워시</p>
-      </div>
-
-      <div class="app-item">
-        <div class="task-top">
-          <div class="task-title">레뷰 체험단 2·3차 · 14건</div>
-          <span class="badge b-miss">미선정</span>
-        </div>
-        <p class="task-desc">12/7 9건 · 12/8 5건 발표 모두 미선정 · 3차까지 17건 전부 종료</p>
-      </div>
-
-      <div class="app-item">
-        <div class="task-top">
-          <div class="task-title">쿠팡체험단</div>
-          <span class="badge b-miss">미선정 · 초대 대기</span>
-        </div>
-        <p class="task-desc">이번 신청 미선정 · 리뷰 123건 · 새 초대가 오면 다시 신청</p>
-      </div>
-
-      <div class="app-item">
-        <div class="task-top">
-          <div class="task-title">네이버 애드포스트</div>
-          <span class="badge b-miss">보류</span>
-        </div>
-        <p class="task-desc">12/10 보류 · 사유는 지난달 방문자(UV)·페이지뷰 부족 · 정산 계좌(토스뱅크)는 '정상' 등록 완료 · 1월 초 재검수</p>
-      </div>
-
-      <div class="app-item">
-        <div class="task-top">
-          <div class="task-title">공모전 응모작</div>
-          <span class="badge b-wait">응모 대기</span>
-        </div>
-        <p class="task-desc">아직 응모 전 · 응모하면 접수번호·발표일·당첨 여부를 여기에 적어 둘게요</p>
-      </div>
-
-      <div class="app-foot">선정되면 상품 도착·리뷰 마감일도 여기서 함께 챙길게요.</div>
-    </div>
-
-    <div class="card hero">
-      <div class="speech">
-좋은 월요일 아침이에요! 지금은 5°C이고 낮 최고는 7°C까지 올라가요. 하루 종일 구름 많고 강수확률은 0%, 미세먼지는 아주 좋음(PM10 8·PM2.5 5)이라 타기 좋은 날이에요. 오전 9시~9시 반 국회 앞 인도에 소규모 집회(50명) 하나 있고, 밤 8시~8시 반 광화문에서는 1만 명 규모 행진이 잡혀 있으니 그 시간 도심은 피하시는 게 좋아요. 덕수궁길(11~14시)과 올림픽대로 일부 구간(09~17시)·서부간선 신정교~목동교(11~13시)는 부분통제가 이어져요. 블로그는 공개 글 34개·이웃 74명 그대로고, 지난 41건 배달 글에 새 공감이 1개 더 붙었어요(방문자 수는 미확인). 오늘 저녁 6시 '국가시범도시 AI 아이디어', 밤 12시 '선봄 AI 박람회' 마감이 걸려 있고, 오전 10시에는 주간 공모전 점검을 돌릴 예정이에요. 산재보험은 신청 기간이 끝나서 다음 모집 안내를 기다리는 상태예요.
-      </div>
-      <img class="hero-img" src="alli-office.jpg" alt="알리의 비서실" />
-    </div>
-
-    <div class="grid-4">
-      <div class="stat">
-        <div class="stat-label">🌤️ 오늘 날씨</div>
-        <div class="stat-val">흐림 5°C → 7°C</div>
-        <div class="stat-sub">강수 0% · 미세먼지 좋음(PM10 8·PM2.5 5)</div>
-      </div>
-      <div class="stat">
-        <div class="stat-label">🛵 도로 · 집회</div>
-        <div class="stat-val">오전 소규모 1건</div>
-        <div class="stat-sub">밤 8시 도심 1만 명 행진 주의 · 올림픽대로·서부간선 부분통제</div>
-      </div>
-      <div class="stat">
-        <div class="stat-label">📋 산재보험 지원</div>
-        <div class="stat-val">신청 기간 종료</div>
-        <div class="stat-sub">12/7 마감 지남 · 다음 모집 안내 확인 대기</div>
-      </div>
-      <div class="stat">
-        <div class="stat-label">📝 블로그</div>
-        <div class="stat-val" id="blogStatVal">공개 글 34개</div>
-        <div class="stat-sub">이웃 74명 · 41건 글 새 공감 1건 · 방문자 수 미확인</div>
-      </div>
-    </div>
-
-    <div class="sec-head">
-      <div class="sec-title">🏆 공모전 레이더</div>
-      <div class="sec-note">마감 임박순</div>
-    </div>
-    <div id="contestList"></div>
-    <div class="contest-foot">
-      공식 공고에서 확인한 14건이에요. 상금·마감 시각은 접수 전에 공고에서 한 번 더 확인하세요.
-    </div>
-
-    <div class="sec-head">
-      <div class="sec-title">📌 알리가 챙기는 일</div>
-    </div>
-    <div class="tabs" id="filterTabs">
-      <button class="tab active" data-filter="all">전체</button>
-      <button class="tab" data-filter="active">진행 중</button>
-      <button class="tab" data-filter="wait">대기·자동</button>
-      <button class="tab" data-filter="done">완료</button>
-    </div>
-    <div id="taskList"></div>
-
-    <div class="two-col">
-      <div class="card timer-box">
-        <div class="stat-label">⏱️ 집중 타이머</div>
-        <div class="timer-num" id="timerDisplay">25:00</div>
-        <div class="btn-row">
-          <button class="btn btn-pri" id="timerToggle">시작</button>
-          <button class="btn btn-sub" id="timerReset">리셋</button>
-        </div>
-      </div>
-      <div class="card">
-        <div class="stat-label">✅ 오늘 내 메모</div>
-        <ul class="memo-list" id="memoList"></ul>
-        <form class="memo-add" id="memoForm">
-          <input type="text" id="memoInput" placeholder="할 일 추가..." />
-          <button class="btn btn-pri" type="submit">+</button>
-        </form>
-      </div>
-    </div>
-
-    <div class="footer">
-      날씨·대기질: <a href="https://developer.apple.com/weatherkit/data-source-attribution/" target="_blank">&#xF8FF; Weather</a> ·
-      <a href="https://www.airkorea.or.kr/" target="_blank">AirKorea · 한국환경공단</a>
+      <div class="blog-sub">최근 글 반응</div>
+      <ul class="blog-list">
+        <li><span class="bl-date">12/12</span><span class="bl-new">새 글</span><span class="bl-cmt on">댓글 1</span></li>
+        <li><span class="bl-date">12/09</span><span class="bl-cmt">댓글 0</span></li>
+        <li><span class="bl-date">12/07</span><span class="bl-cmt on">댓글 1</span></li>
+        <li><span class="bl-date">12/06</span><span class="bl-cmt on">댓글 1</span></li>
+        <li><span class="bl-date">12/04</span><span class="bl-cmt">댓글 0</span></li>
+      </ul>
+      <p class="note">글 조회수와 공감(♥) 수는 로그인해야 숫자가 보여서 여기엔 넣지 않았어요. 방문자 수는 공개 화면 기준이에요.</p>
     </div>
   </div>
 
   <script>
-    const TASKS = [
-      {
-        status: "active",
-        badge: "기간 종료 · 확인",
-        badgeClass: "b-active",
-        title: "배달노동자 산재보험료 지원",
-        desc: "지원금 신청 기간이 12/7(월)로 끝났어요. 준비해 둔 서류는 그대로 두고, 다음 모집이 언제 열리는지 확인하는 단계예요.",
-        next: "다음: 담당 부서에 추가 접수·다음 모집 일정 문의"
-      },
-      {
-        status: "wait",
-        badge: "초대 대기",
-        badgeClass: "b-wait",
-        title: "쿠팡체험단",
-        desc: "이번 신청은 미선정이었고 지금은 새 초대를 기다리는 중이에요. 초대가 오면 알려드리고 상품 고르는 것부터 도와드릴게요. 쌓인 리뷰는 123건이에요.",
-        next: "다음: 초대 오는지 확인 · 오면 상품 선택하고 신청"
-      },
-      {
-        status: "wait",
-        badge: "보류 · 1월 재검수",
-        badgeClass: "b-wait",
-        title: "블로그 · 애드포스트",
-        desc: "공개 글 34개·이웃 74명으로 그대로예요. 지난 41건 배달 글에 새 공감이 1개 더 붙었고, 방문자 수는 로그인이 필요해 확인하지 못했어요. 애드포스트는 12/10 심사가 '보류'였고 사유는 지난달 방문자(UV)·페이지뷰(PV) 부족이에요. 정산 계좌는 토스뱅크 계좌가 '정상'으로 등록 완료됐어요.",
-        next: "다음: 이번 달 글과 방문자를 늘려서 1월 초에 재검수 신청"
-      },
-      {
-        status: "wait",
-        badge: "미선정 · 후보 대기",
-        badgeClass: "b-wait",
-        title: "레뷰 체험단",
-        desc: "1차 3건·2차 9건·3차 5건까지 17건 전부 미선정으로 마감됐어요. 이제 12/10 마감 도서 캠페인처럼 새로 열린 후보를 골라 다시 신청하는 단계예요.",
-        next: "다음: 신규 캠페인(도서 등) 후보 골라 재신청 (기존 기준: 얼굴 비노출·텍스트 리뷰)"
-      }
-    ];
+    /* ===== 가계부 (월간 달력형) =====
+       저장 키: alli_ledger_v2 — 예전 alli_ledger_v1 내역은 쓰지 않는다(초기화 상태로 시작). */
+    const LEDGER_KEY = "alli_ledger_v2";
+    const OLD_LEDGER_KEY = "alli_ledger_v1";
 
-    let currentFilter = "all";
-    const taskList = document.getElementById("taskList");
-    function renderTasks() {
-      const items = TASKS.filter(t => currentFilter === "all" || t.status === currentFilter);
-      taskList.innerHTML = items.map(t => `
-        <div class="task-item">
-          <div class="task-top">
-            <div class="task-title">${t.title}</div>
-            <span class="badge ${t.badgeClass}">${t.badge}</span>
-          </div>
-          <p class="task-desc">${t.desc}</p>
-          <div class="task-next">${t.next}</div>
-        </div>
-      `).join("");
-    }
-    document.getElementById("filterTabs").addEventListener("click", (e) => {
-      if (!e.target.classList.contains("tab")) return;
-      document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
-      e.target.classList.add("active");
-      currentFilter = e.target.dataset.filter;
-      renderTasks();
-    });
-    renderTasks();
-
-    // Timer
-    let sec = 1500, timerId = null;
-    const display = document.getElementById("timerDisplay");
-    const toggleBtn = document.getElementById("timerToggle");
-    function drawTimer() {
-      const m = String(Math.floor(sec / 60)).padStart(2, "0");
-      const s = String(sec % 60).padStart(2, "0");
-      display.textContent = `${m}:${s}`;
-    }
-    toggleBtn.addEventListener("click", () => {
-      if (timerId) {
-        clearInterval(timerId);
-        timerId = null;
-        toggleBtn.textContent = "시작";
-      } else {
-        toggleBtn.textContent = "일시정지";
-        timerId = setInterval(() => {
-          if (sec > 0) { sec--; drawTimer(); }
-          else { clearInterval(timerId); timerId = null; toggleBtn.textContent = "시작"; }
-        }, 1000);
-      }
-    });
-    document.getElementById("timerReset").addEventListener("click", () => {
-      clearInterval(timerId); timerId = null; sec = 1500; drawTimer(); toggleBtn.textContent = "시작";
-    });
-
-    // LocalStorage Memo
-    const DEFAULT_MEMOS = [
-      { text: "배달 글 임시저장 발행", done: false },
-      { text: "지사 재직증명서 요청", done: false },
-      { text: "마스크 챙기기", done: false }
-    ];
-    const memoList = document.getElementById("memoList");
-    let memos = JSON.parse(localStorage.getItem("alli_memos_v1") || "null") || DEFAULT_MEMOS;
-    function saveMemos() {
-      localStorage.setItem("alli_memos_v1", JSON.stringify(memos));
-      renderMemos();
-    }
-    function renderMemos() {
-      memoList.innerHTML = memos.map((m, i) => `
-        <li class="${m.done ? "checked" : ""}">
-          <input type="checkbox" ${m.done ? "checked" : ""} data-idx="${i}" />
-          <span>${m.text}</span>
-        </li>
-      `).join("");
-    }
-    memoList.addEventListener("change", (e) => {
-      if (e.target.type !== "checkbox") return;
-      const i = Number(e.target.dataset.idx);
-      memos[i].done = e.target.checked;
-      saveMemos();
-    });
-    document.getElementById("memoForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const input = document.getElementById("memoInput");
-      const val = input.value.trim();
-      if (!val) return;
-      memos.push({ text: val, done: false });
-      input.value = "";
-      saveMemos();
-    });
-    renderMemos();
-
-    // Ledger shortcuts from the revenue card (수입 / 지출)
-    function focusLedger(type) {
-      document.getElementById("ledgerType").value = type;
-      if (typeof goToday === "function") goToday(false);
-      const title = document.getElementById("ledgerTitle");
-      title.scrollIntoView({ behavior: "smooth", block: "center" });
-      setTimeout(() => title.focus({ preventScroll: true }), 450);
-    }    document.getElementById("toLedgerBtn").addEventListener("click", () => focusLedger("income"));
-    document.getElementById("toExpenseBtn").addEventListener("click", () => focusLedger("expense"));
-
-    // Contest radar
-    const CONTESTS = [
-      { name: "2026 국가시범도시 AI 아이디어 공모전", host: "스마트도시협회 · Track 01(국민)", due: "2026-12-14T18:00:00+09:00", dueText: "12/14(월) 18:00", prize: "총 240만 (대상 100만)", ai: "ok", url: "https://smartcity-ai.kr/notice" },
-      { name: "선봄 AI 박람회 — AI로 만든 서비스·부업 상품", host: "선봄(SEONBOM)", due: "2026-12-14T23:59:00+09:00", dueText: "12/14(월) 24:00", prize: "총 20만 (1등 10만)", ai: "yes", url: "https://seonbom.com/expo" },
-      { name: "제60회 단종문화제 슬로건 공모전", host: "영월문화관광재단", due: "2026-12-17T23:59:00+09:00", dueText: "12/17(목) · 시각 미기재", prize: "총 200만 (대상 100만)", ai: "none", url: "https://www.ywcf.or.kr/cultural-events/242" },
-      { name: "제주중앙여중 새 학교 이름 공모", host: "제주중앙여자중학교", due: "2026-12-18T18:00:00+09:00", dueText: "12/18(금) 18:00", prize: "총 105만 (6명)", ai: "none", url: "https://school.jje.go.kr/jag/na/ntt/selectNttInfo.do?mi=106988&nttSn=40785149" },
-      { name: "세종사이버대 전국민 AI 공모전 「AI 불씨」 — Track 1 AI 창작", host: "세종사이버대학교", due: "2026-12-20T23:59:00+09:00", dueText: "12/20(일) 24:00", prize: "트랙별 대상 200만 (최우수 100만)", ai: "yes", url: "https://www.sjcu.ac.kr/aispark/main/index.asp" },
-      { name: "1004섬 분재정원 새 이름 공모", host: "신안군", due: "2026-12-23T18:00:00+09:00", dueText: "12/23(수) 18:00", prize: "최우수 100만 상품권 (우수 50만)", ai: "none", url: "https://www.shinan.go.kr/home/www/openinfo/participation_07/participation_07_04/show/40385" },
-      { name: "캠코 특별채무조정 프로그램 대국민 명칭 공모전", host: "캠코(한국자산관리공사)", due: "2026-12-29T23:59:00+09:00", dueText: "12/29(화) · 시각 미공고", prize: "총 260만 (최우수 200만)", ai: "none", url: "https://www.kamco.or.kr/portal/bbs/view.do?bIdx=29554&mId=0701030000&ptIdx=282" },
-      { name: "레인보우전망대 새 이름 공모", host: "남해군", due: "2026-12-31T17:00:00+09:00", dueText: "12/31(목) 17:00 (폼 마감)", prize: "총 95만 상품권 (최고 50만)", ai: "none", url: "https://www.namhae.go.kr/modules/saeol/gosi.do?amode=_view&not_ancmt_mgt_no=37479&pageCd=SM010110000&siteGubun=socialm&scd=01" },
-      { name: "제1회 기프트하다 슬로건 공모전", host: "기프트하다", due: "2026-12-31T23:59:00+09:00", dueText: "12/31(목) 23:59", prize: "대상 1명 5만", ai: "none", url: "https://gifthada.kr/" },
-      { name: "국민추천제 첫 문장 홍보 문구 공모", host: "인사혁신처", due: "2026-12-31T23:59:00+09:00", dueText: "12/31(목) · 시각 미확인", prize: "최우수 2점 각 10만 상당", ai: "none", url: "https://modu.go.kr/front/epilogue/epilogueBbsViewPage.do?bbs_id=b90925b6921b4beab276cb8f93fa2466" },
-      { name: "전세사기 ZERO 챌린지 수기 공모전", host: "KB국민은행·HUG", due: "2026-12-31T23:59:00+09:00", dueText: "12/31(목) 23:59", prize: "총 1,200만 (대상 300만)", ai: "ban", url: "https://www.sapiens.or.kr/zero/" },
-      { name: "자원순환 아이디어 공모 (제2회)", host: "기후에너지환경부 · 국민생각함", due: "2026-12-31T23:59:00+09:00", dueText: "12/31(목) · 2회차 마감", prize: "장관상 80만 외 총 450만", ai: "none", url: "https://www.epeople.go.kr/nep/thk/pbsb/PbsbsrpnPrpslDetail.npaid" },
-      { name: "사랑의열매 배분사업 아이디어 공모전", host: "사회복지공동모금회", due: "2027-01-15T23:59:00+09:00", dueText: "2027/1/15(금)", prize: "총 600만 (대상 200만)", ai: "none", url: "https://www.chest-contest.co.kr/info.asp" },
-      { name: "2026 복권기금 아이디어 공모전", host: "복권위원회·동행복권", due: "2027-01-31T23:59:00+09:00", dueText: "상시 접수 · 심사 2027년 초", prize: "최우수 100만+장관상", ai: "ok", url: "http://bokgwon.go.kr/civil/contestInfo.jsp" }
-    ];
-    const AI_LABEL = {
-      yes: { text: "AI 필수", cls: "b-ai-yes" },
-      ok: { text: "AI 활용 허용", cls: "b-ai-ok" },
-      none: { text: "AI 조건 미기재", cls: "b-ai-none" },
-      ban: { text: "AI 대필 금지", cls: "b-ai-ban" }
-    };
-    const contestList = document.getElementById("contestList");
-    function renderContests() {
-      const now = new Date();
-      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-      const items = CONTESTS.map(c => {
-        const due = new Date(c.due);
-        const dueDay = new Date(due.getFullYear(), due.getMonth(), due.getDate());
-        const diff = Math.round((dueDay - today) / 86400000);
-        return { c, due, diff, past: due < now };
-      });
-      items.sort((a, b) => {
-        if (a.past !== b.past) return a.past ? 1 : -1;
-        return a.past ? b.due - a.due : a.due - b.due;
-      });
-      contestList.innerHTML = items.map(({ c, diff, past }) => {
-        const dCls = past ? "d-grey" : diff <= 3 ? "d-red " : diff <= 7 ? "d-amber" : "d-lilac";
-        const dTxt = past ? "마감" : c.dueText.indexOf("상시") === 0 ? "상시" : diff === 0 ? "오늘 마감" : `D-${diff}`;
-        const ai = AI_LABEL[c.ai] || AI_LABEL.none;
-        return `
-          <a class="contest-item${past ? " past" : ""}" href="${c.url}" target="_blank" rel="noopener noreferrer">
-            <div class="contest-top">
-              <div class="contest-title">${c.name}<span class="host">${c.host}</span></div>
-              <span class="dday ${dCls}">${dTxt}</span>
-            </div>
-            <div class="contest-meta">마감 <strong>${c.dueText}</strong> · ${c.prize}</div>
-            <div class="contest-badges">
-              <span class="badge ${ai.cls}">${ai.text}</span>
-              <span class="contest-open">공고 열기 ↗</span>
-            </div>
-          </a>
-        `;
-      }).join("");
-    }
-    renderContests();
-
-    // LocalStorage Ledger — 월간 달력형 (키: alli_ledger_v1 유지)
-    const LEDGER_KEY = "alli_ledger_v1";
     let ledger = [];
     try {
       const raw = JSON.parse(localStorage.getItem(LEDGER_KEY) || "[]");
@@ -1335,9 +293,6 @@
     const daySums = document.getElementById("daySums");
     const formDateLabel = document.getElementById("formDateLabel");
     const ledgerList = document.getElementById("ledgerList");
-    const revIncomeList = document.getElementById("revIncomeList");
-    const revExpenseList = document.getElementById("revExpenseList");
-    const revExpenseEmpty = document.getElementById("revExpenseEmpty");
 
     function fmtWon(n) { return Number(n).toLocaleString("ko-KR") + "원"; }
     function pad2(n) { return String(n).padStart(2, "0"); }
@@ -1349,7 +304,7 @@
     function isDateStr(s) {
       return typeof s === "string" && /^\d{4}-\d{2}-\d{2}$/.test(s) && !isNaN(new Date(s + "T00:00:00").getTime());
     }
-    // 날짜가 없는 기존 항목은 오늘 날짜로 안전하게 다룬다
+    // 날짜가 없는 항목은 오늘 날짜로 안전하게 다룬다
     function entryDate(item) { return isDateStr(item.date) ? item.date : todayStr(); }
     function amountOf(item) {
       const n = Number(item.amount);
@@ -1393,17 +348,10 @@
       });
       return { inc, exp, net: inc - exp };
     }
-    function byDateDesc(a, b) {
-      return entryDate(b.item).localeCompare(entryDate(a.item)) || b.idx - a.idx;
-    }
     function dayLabel(dateStr) {
       const p = dateStr.split("-").map(Number);
       const dow = new Date(p[0], p[1] - 1, p[2]).getDay();
       return p[1] + "월 " + p[2] + "일 (" + WEEK_KO[dow] + ")";
-    }
-    function mdLabel(dateStr) {
-      const p = dateStr.split("-");
-      return Number(p[1]) + "/" + Number(p[2]);
     }
 
     function renderCalendar() {
@@ -1428,8 +376,6 @@
         const cls = ["cal-cell"];
         if (dow === 0) cls.push("sun");
         if (dow === 6) cls.push("sat");
-        if (sums && sums.inc > 0) cls.push("has-in");
-        if (sums && sums.exp > 0) cls.push("has-out");
         if (ds === today) cls.push("today");
         if (ds === selectedDate) cls.push("selected");
         html += '<button type="button" class="' + cls.join(" ") + '" data-date="' + ds + '">' +
@@ -1479,44 +425,11 @@
         : '<li style="color:var(--muted);justify-content:center;">이 날 기록이 없어요 · 아래에서 바로 적어 보세요</li>';
     }
 
-    // 수익 현황: 지금 보고 있는 달의 가계부와 실시간으로 맞춘다
-    function renderRevenue() {
-      const entries = monthItems(viewY, viewM).sort(byDateDesc);
-      const incomes = entries.filter(({ item }) => isIncome(item));
-      const expenses = entries.filter(({ item }) => !isIncome(item));
-      const inc = incomes.reduce((s, { item }) => s + amountOf(item), 0);
-      const exp = expenses.reduce((s, { item }) => s + amountOf(item), 0);
-      const monthLabel = (viewM + 1) + "월";
-
-      document.getElementById("revMonthLabel").textContent = monthLabel;
-      document.querySelectorAll(".rev-month-label").forEach(el => { el.textContent = monthLabel; });
-      document.getElementById("revIn").textContent = fmtWon(inc);
-      document.getElementById("revOut").textContent = fmtWon(exp);
-      document.getElementById("revNet").textContent = fmtWon(inc - exp);
-      document.getElementById("revInTotal").textContent = fmtWon(inc);
-      document.getElementById("revOutTotal").textContent = fmtWon(exp);
-
-      revIncomeList.innerHTML = incomes.length
-        ? incomes.map(({ item }) =>
-          '<li>' +
-            '<div class="rev-list-meta"><span>' + esc(item.title) + '</span><small>' + mdLabel(entryDate(item)) + '</small></div>' +
-            '<strong class="inc">+' + fmtWon(amountOf(item)) + '</strong>' +
-          '</li>').join("")
-        : '<li class="rev-list-empty">가계부에 적은 수입이 아직 없어요</li>';
-
-      revExpenseList.innerHTML = expenses.map(({ item }) =>
-        '<li>' +
-          '<div class="rev-list-meta"><span>' + esc(item.title) + '</span><small>' + mdLabel(entryDate(item)) + '</small></div>' +
-          '<strong class="exp">-' + fmtWon(amountOf(item)) + '</strong>' +
-        '</li>').join("");
-      revExpenseEmpty.style.display = expenses.length ? "none" : "block";
-    }
-
     function renderAll() {
       renderCalendar();
       renderDay();
-      renderRevenue();
     }
+
     function saveLedger() {
       try {
         localStorage.setItem(LEDGER_KEY, JSON.stringify(ledger));
@@ -1526,8 +439,7 @@
 
     function selectDate(ds) {
       selectedDate = ds;
-      renderCalendar();
-      renderDay();
+      renderAll();
     }
     function shiftMonth(delta) {
       const d = new Date(viewY, viewM + delta, 1);
@@ -1546,7 +458,7 @@
       selectedDate = todayStr();
       renderAll();
       if (scroll !== false) {
-        document.querySelector("#calGrid").scrollIntoView({ behavior: "smooth", block: "center" });
+        calGrid.scrollIntoView({ behavior: "smooth", block: "center" });
       }
     }
 
@@ -1570,12 +482,25 @@
       document.getElementById("ledgerAmount").value = "";
       saveLedger();
     });
+
     ledgerList.addEventListener("click", (e) => {
       const btn = e.target.closest(".del-btn");
       if (!btn) return;
       ledger.splice(Number(btn.dataset.idx), 1);
       saveLedger();
     });
+
+    // 가계부 전체 초기화 (0원 상태로)
+    document.getElementById("ledgerReset").addEventListener("click", () => {
+      if (!confirm("가계부 기록을 모두 지우고 0원으로 초기화할까요?")) return;
+      ledger = [];
+      try {
+        localStorage.removeItem(LEDGER_KEY);
+        localStorage.removeItem(OLD_LEDGER_KEY);
+      } catch (e) { /* 무시 */ }
+      renderAll();
+    });
+
     renderAll();
   </script>
 </body>
